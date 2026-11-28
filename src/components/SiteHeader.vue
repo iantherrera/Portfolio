@@ -1,0 +1,185 @@
+<script setup>
+import { ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { useContent } from '../composables/useContent.js'
+
+const { profile } = useContent()
+const route = useRoute()
+const open = ref(false)
+
+const links = [
+    { to: { name: 'home' }, label: 'About' },
+    { to: { name: 'work' }, label: 'Work' },
+    { to: { name: 'design' }, label: 'Design' },
+    { to: { name: 'connect' }, label: 'Connect' }
+]
+
+// Following a link on a phone should close the menu behind it
+watch(() => route.fullPath, () => { open.value = false })
+</script>
+
+<template>
+    <header class="site-header">
+        <div class="shell bar">
+            <RouterLink :to="{ name: 'home' }" class="brand">
+                <span class="brand-name">{{ profile.name }}</span>
+                <span class="brand-role">{{ profile.role }}</span>
+            </RouterLink>
+
+            <button type="button" class="toggle" :aria-expanded="open" aria-controls="site-nav"
+                @click="open = !open">
+                <span class="toggle-bars" :class="{ 'is-open': open }" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </span>
+                <span class="sr-only">{{ open ? 'Close menu' : 'Open menu' }}</span>
+            </button>
+
+            <nav id="site-nav" class="nav" :class="{ 'is-open': open }" aria-label="Main">
+                <ul>
+                    <li v-for="link in links" :key="link.label">
+                        <RouterLink :to="link.to" class="nav-link">{{ link.label }}</RouterLink>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+</template>
+
+<style scoped>
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg-veil);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+}
+
+.bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 66px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    color: var(--text);
+}
+
+.brand-name {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+
+.brand-role {
+    font-size: .76rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+}
+
+.toggle {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: transparent;
+}
+
+.toggle-bars {
+    display: grid;
+    gap: 4px;
+    width: 18px;
+}
+
+.toggle-bars span {
+    display: block;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: transform 180ms ease, opacity 140ms ease;
+}
+
+.toggle-bars.is-open span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.toggle-bars.is-open span:nth-child(2) {
+    opacity: 0;
+}
+
+.toggle-bars.is-open span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+.nav {
+    display: none;
+    flex-basis: 100%;
+}
+
+.nav.is-open {
+    display: block;
+    padding-bottom: .75rem;
+}
+
+.nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+}
+
+.nav-link {
+    display: block;
+    padding: .55rem .25rem;
+    color: var(--text-dim);
+    font-family: var(--font-display);
+    font-size: .95rem;
+    border-bottom: 1px solid transparent;
+}
+
+.nav-link:hover {
+    color: var(--text);
+}
+
+.nav-link.router-link-active {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (min-width: 720px) {
+    .toggle {
+        display: none;
+    }
+
+    .nav {
+        display: block;
+        flex-basis: auto;
+    }
+
+    .nav ul {
+        flex-direction: row;
+        gap: 1.6rem;
+    }
+
+    .nav-link {
+        padding: .2rem 0;
+    }
+}
+</style>

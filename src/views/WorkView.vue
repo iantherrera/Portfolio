@@ -1,0 +1,61 @@
+<script setup>
+import WorkBrowser from '../components/WorkBrowser.vue'
+import ProjectCard from '../components/ProjectCard.vue'
+import { useContent } from '../composables/useContent.js'
+
+const { work, projects, profile } = useContent()
+</script>
+
+<template>
+    <section class="section" aria-labelledby="work-title">
+        <div class="shell">
+            <span class="eyebrow">Selected work</span>
+            <h2 id="work-title" class="section-title">Six things I shipped at Virtual Peaker</h2>
+            <p class="section-lead">
+                A demand response platform serving several utilities, thousands of their customers and thousands
+                of managed devices. The code is proprietary, so these are the problems and what changed —
+                filter by the part of the stack you care about.
+            </p>
+
+            <div class="browser-wrap">
+                <WorkBrowser :work="work" />
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="projects-title">
+        <div class="shell">
+            <span class="eyebrow">Personal projects</span>
+            <h2 id="projects-title" class="section-title">Code you can actually read</h2>
+            <p class="section-lead">
+                Both of these are public on
+                <a :href="profile.github" target="_blank" rel="noopener">GitHub</a>.
+            </p>
+
+            <ul class="projects">
+                <li v-for="project in projects" :key="project.id">
+                    <ProjectCard :project="project" />
+                </li>
+            </ul>
+        </div>
+    </section>
+</template>
+
+<style scoped>
+.browser-wrap {
+    margin-top: 1.75rem;
+}
+
+.projects {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+}
+
+@media (min-width: 860px) {
+    .projects {
+        grid-template-columns: repeat(2, 1fr);
+        align-items: start;
+    }
+}
+</style>
