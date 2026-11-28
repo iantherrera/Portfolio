@@ -13,20 +13,21 @@ const channels = [
 <template>
     <section class="section" aria-labelledby="connect-title">
         <div class="shell">
-            <span class="eyebrow">Connect</span>
-            <h2 id="connect-title" class="section-title">Let’s talk</h2>
-            <p class="section-lead">
+            <span v-reveal class="eyebrow">Connect</span>
+            <h2 v-reveal="60" id="connect-title" class="section-title">Let’s talk</h2>
+            <p v-reveal="120" class="section-lead">
                 I’m looking for my next software engineering role — full-stack, remote or in the Louisville
                 area. Email is the fastest way to reach me, and I answer everything.
             </p>
 
             <ul class="channels">
-                <li v-for="channel in channels" :key="channel.id" class="panel row">
+                <li v-for="(channel, index) in channels" :key="channel.id" v-reveal="index * 110"
+                    class="panel row">
                     <span class="label">{{ channel.label }}</span>
                     <a :href="channel.href" :target="channel.id === 'email' ? null : '_blank'"
                         :rel="channel.id === 'email' ? null : 'noopener'">{{ channel.value }}</a>
                 </li>
-                <li class="panel row">
+                <li v-reveal="330" class="panel row">
                     <span class="label">Based in</span>
                     <span class="plain">{{ profile.location }}</span>
                 </li>

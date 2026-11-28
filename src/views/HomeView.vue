@@ -15,15 +15,15 @@ const featured = work.slice(0, 3)
 
     <section class="section" aria-labelledby="featured-title">
         <div class="shell">
-            <span class="eyebrow">A sample</span>
-            <h2 id="featured-title" class="section-title">What that looked like in practice</h2>
-            <p class="section-lead">
+            <span v-reveal class="eyebrow">A sample</span>
+            <h2 v-reveal="60" id="featured-title" class="section-title">What that looked like in practice</h2>
+            <p v-reveal="120" class="section-lead">
                 All of it on one platform, where a slow page wastes a manager’s morning and a duplicate
                 payment costs a utility real money.
             </p>
 
             <ul class="preview">
-                <li v-for="item in featured" :key="item.id" class="panel card">
+                <li v-for="(item, index) in featured" :key="item.id" v-reveal="index * 110" class="panel card">
                     <h3>{{ item.title }}</h3>
                     <p>{{ item.result }}</p>
                     <ul class="chip-row">
@@ -32,14 +32,14 @@ const featured = work.slice(0, 3)
                 </li>
             </ul>
 
-            <RouterLink :to="{ name: 'work' }" class="btn">All {{ work.length }}, in detail</RouterLink>
+            <RouterLink v-reveal="120" :to="{ name: 'work' }" class="btn">All {{ work.length }}, in detail</RouterLink>
         </div>
     </section>
 
     <section class="section" aria-labelledby="experience-title">
         <div class="shell">
-            <span class="eyebrow">Experience</span>
-            <h2 id="experience-title" class="section-title">Intern to engineer in three years</h2>
+            <span v-reveal class="eyebrow">Experience</span>
+            <h2 v-reveal="60" id="experience-title" class="section-title">Intern to engineer in three years</h2>
             <div class="split">
                 <ExperienceList :roles="experience" :education="education" />
             </div>
@@ -48,20 +48,20 @@ const featured = work.slice(0, 3)
 
     <section class="section" aria-labelledby="skills-title">
         <div class="shell">
-            <span class="eyebrow">Stack</span>
-            <h2 id="skills-title" class="section-title">What I reach for</h2>
+            <span v-reveal class="eyebrow">Stack</span>
+            <h2 v-reveal="60" id="skills-title" class="section-title">What I reach for</h2>
             <SkillGroups :groups="skills" />
         </div>
     </section>
 
     <section class="section" aria-labelledby="about-title">
         <div class="shell">
-            <span class="eyebrow">About</span>
-            <h2 id="about-title" class="section-title">How I got here</h2>
+            <span v-reveal class="eyebrow">About</span>
+            <h2 v-reveal="60" id="about-title" class="section-title">How I got here</h2>
             <div class="prose">
-                <p v-for="(paragraph, index) in about" :key="index">{{ paragraph }}</p>
+                <p v-for="(paragraph, index) in about" :key="index" v-reveal="index * 100">{{ paragraph }}</p>
             </div>
-            <RouterLink :to="{ name: 'design' }" class="btn">See the design work</RouterLink>
+            <RouterLink v-reveal="80" :to="{ name: 'design' }" class="btn">See the design work</RouterLink>
         </div>
     </section>
 </template>

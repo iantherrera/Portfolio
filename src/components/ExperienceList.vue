@@ -7,7 +7,7 @@ defineProps({
 
 <template>
     <ol class="timeline">
-        <li v-for="role in roles" :key="role.id" class="entry">
+        <li v-for="(role, index) in roles" :key="role.id" v-reveal="index * 110" class="entry">
             <div class="head">
                 <h3 class="role">{{ role.role }}</h3>
                 <p class="period">{{ role.period }}</p>
@@ -19,9 +19,9 @@ defineProps({
         </li>
     </ol>
 
-    <h3 class="edu-title">Education</h3>
+    <h3 v-reveal class="edu-title">Education</h3>
     <ul class="edu">
-        <li v-for="item in education" :key="item.id">
+        <li v-for="(item, index) in education" :key="item.id" v-reveal="index * 110">
             <span class="award">{{ item.award }}</span>
             <span class="where">{{ item.org }} &middot; {{ item.year }}</span>
         </li>

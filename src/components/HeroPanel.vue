@@ -1,22 +1,29 @@
 <script setup>
+import { ref } from 'vue'
 import { useContent } from '../composables/useContent.js'
+import { useParallax } from '../composables/useParallax.js'
 
 const { profile } = useContent()
+
+// Parallax goes on the image, not the figure: the figure runs the rise-in
+// animation, whose filled final frame would override an inline transform
+const portrait = ref(null)
+useParallax(portrait, { strength: 0.14, maxShift: 56 })
 </script>
 
 <template>
     <section class="hero section">
         <div class="shell grid">
             <div class="copy">
-                <p class="status"><span class="dot" aria-hidden="true"></span>{{ profile.availability }}</p>
+                <p class="status rise-in"><span class="dot" aria-hidden="true"></span>{{ profile.availability }}</p>
 
-                <h1>{{ profile.headline }}</h1>
+                <h1 class="rise-in" style="--rise-delay: 80ms">{{ profile.headline }}</h1>
 
-                <p class="summary">{{ profile.summary }}</p>
+                <p class="summary rise-in" style="--rise-delay: 200ms">{{ profile.summary }}</p>
 
-                <p class="meta">{{ profile.location }}</p>
+                <p class="meta rise-in" style="--rise-delay: 280ms">{{ profile.location }}</p>
 
-                <div class="actions">
+                <div class="actions rise-in" style="--rise-delay: 340ms">
                     <RouterLink :to="{ name: 'work' }" class="btn btn-primary">See the work</RouterLink>
                     <a class="btn" :href="`mailto:${profile.email}`">Email me</a>
                     <a class="btn" :href="profile.github" target="_blank" rel="noopener">GitHub</a>
@@ -24,8 +31,9 @@ const { profile } = useContent()
                 </div>
             </div>
 
-            <figure class="portrait">
-                <img :src="profile.headshot" :alt="`Photograph of ${profile.name}`" width="420" height="560">
+            <figure class="portrait rise-in" style="--rise-delay: 140ms">
+                <img ref="portrait" :src="profile.headshot" :alt="`Photograph of ${profile.name}`" width="420"
+                    height="560">
             </figure>
         </div>
     </section>

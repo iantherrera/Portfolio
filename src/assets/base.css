@@ -24,6 +24,8 @@
     --radius-sm: 8px;
     --shell: 1140px;
     --gutter: 16px;
+
+    --ease-out: cubic-bezier(.22, .61, .36, 1);
 }
 
 /* ------------------------------------------------------------------ base */
@@ -158,6 +160,13 @@ button {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
+    transition: border-color 260ms ease;
+}
+
+/* An ambient response rather than a lift: these panels are not all clickable,
+   and a card that rises under the cursor promises something to click */
+.panel:hover {
+    border-color: var(--line-strong);
 }
 
 .chip {
@@ -211,16 +220,87 @@ button {
     color: var(--accent-ink);
 }
 
-/* ----------------------------------------------------------- transitions */
+/* ---------------------------------------------------------------- motion */
 
-.fade-enter-active,
-.fade-leave-active {
-    transition: opacity 180ms ease;
+/* Scroll reveal. The hidden state is applied by JavaScript (see
+   directives/reveal.js) and never by this stylesheet, so an element is
+   visible unless the script that hides it is also running to show it again. */
+.reveal {
+    opacity: 0;
+    transform: translateY(28px) scale(.985);
+    transition:
+        opacity 700ms var(--ease-out) var(--reveal-delay, 0ms),
+        transform 700ms var(--ease-out) var(--reveal-delay, 0ms);
 }
 
-.fade-enter-from,
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Hero entrance. Above the fold, so it plays on load rather than on scroll. */
+@keyframes riseIn {
+    from {
+        opacity: 0;
+        transform: translateY(26px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.rise-in {
+    animation: riseIn 760ms var(--ease-out) both;
+    animation-delay: var(--rise-delay, 0ms);
+}
+
+/* Filtering the work list. Entering is left to v-reveal so a card below the
+   fold still waits to be scrolled to; this governs what leaves and, more
+   visibly, how the survivors glide into their new positions. */
+.card-enter-active {
+    transition:
+        opacity 460ms var(--ease-out) var(--card-delay, 0ms),
+        transform 460ms var(--ease-out) var(--card-delay, 0ms);
+}
+
+.card-enter-from {
+    opacity: 0;
+    transform: translateY(20px) scale(.985);
+}
+
+.card-move {
+    transition: transform 460ms var(--ease-out);
+}
+
+.card-leave-active {
+    transition: opacity 200ms ease-in, transform 200ms ease-in;
+}
+
+.card-leave-to {
+    opacity: 0;
+    transform: scale(.96);
+}
+
+/* Route change: leaving is quicker than arriving, so the incoming page does
+   not feel like it is waiting for the old one to get out of the way. */
+.fade-enter-active {
+    transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out);
+}
+
+.fade-leave-active {
+    transition: opacity 140ms ease-in, transform 140ms ease-in;
+}
+
+.fade-enter-from {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
 .fade-leave-to {
     opacity: 0;
+    transform: translateY(-4px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -232,5 +312,24 @@ button {
         animation-iteration-count: 1 !important;
         transition-duration: .001ms !important;
         scroll-behavior: auto !important;
+    }
+
+    /* The directive already skips the hidden state, but if a .reveal class
+       ever survives, reduced motion must not mean missing content */
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* animation-fill-mode is "both", so a delay would hold the element at its
+       invisible start frame even once the duration is reduced to nothing */
+    .rise-in {
+        animation-delay: 0ms !important;
+    }
+
+    /* Same trap for the staggered cards: the duration above collapses but the
+       delay does not, which would hold each card invisible before it snaps in */
+    .card-enter-active {
+        transition-delay: 0ms !important;
     }
 }

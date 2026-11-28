@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import WorkBrowser from '../components/WorkBrowser.vue'
 
@@ -82,5 +82,34 @@ describe('WorkBrowser', () => {
         await wrapper.find('#work-search').setValue('payments')
 
         expect(wrapper.find('.count .clear').exists()).toBe(true)
+    })
+
+    it('staggers the cards it renders', () => {
+        const wrapper = mountBrowser()
+        const delays = wrapper.findAll('.results > li').map((li) => li.element.style.getPropertyValue('--card-delay'))
+
+        expect(delays).toEqual(['0ms', '70ms'])
+    })
+
+    it('does not scroll-reveal its cards', () => {
+        // Regression guard. These cards re-render on every filter change, so a
+        // scroll-triggered reveal leaves any card below the fold holding its
+        // space at zero opacity — the list looks half empty while the count
+        // says it is full. Entrance belongs to the transition here.
+        window.matchMedia = vi.fn().mockReturnValue({ matches: false })
+        globalThis.IntersectionObserver = class {
+            observe() { }
+            unobserve() { }
+        }
+
+        try {
+            const wrapper = mountBrowser()
+            const revealed = wrapper.findAll('.results > li').filter((li) => li.classes().includes('reveal'))
+
+            expect(revealed).toHaveLength(0)
+        } finally {
+            delete globalThis.IntersectionObserver
+            delete window.matchMedia
+        }
     })
 })

@@ -30,7 +30,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
-    <Transition name="fade">
+    <Transition name="lightbox">
         <div v-if="piece" class="backdrop" role="dialog" aria-modal="true" :aria-label="piece.alt"
             @click.self="emit('close')">
             <button ref="closeButton" type="button" class="close" aria-label="Close image"
@@ -96,5 +96,36 @@ figcaption {
     color: var(--text-dim);
     font-size: .9rem;
     text-align: center;
+}
+
+/* The backdrop fades while the image itself comes up from slightly small, so
+   opening reads as the picture arriving rather than the screen dimming */
+.lightbox-enter-active {
+    transition: opacity 240ms var(--ease-out);
+}
+
+.lightbox-leave-active {
+    transition: opacity 160ms ease-in;
+}
+
+.lightbox-enter-from,
+.lightbox-leave-to {
+    opacity: 0;
+}
+
+.lightbox-enter-active .frame {
+    transition: transform 280ms var(--ease-out);
+}
+
+.lightbox-leave-active .frame {
+    transition: transform 160ms ease-in;
+}
+
+.lightbox-enter-from .frame {
+    transform: scale(.93);
+}
+
+.lightbox-leave-to .frame {
+    transform: scale(.97);
 }
 </style>

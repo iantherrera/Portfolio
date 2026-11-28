@@ -1,11 +1,22 @@
 <script setup>
-import { ref, watch } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useContent } from '../composables/useContent.js'
 
 const { profile } = useContent()
 const route = useRoute()
 const open = ref(false)
+
+// The header is translucent; once the page moves under it, it earns an edge
+const scrolled = ref(false)
+const onScroll = () => { scrolled.value = window.scrollY > 8 }
+
+onMounted(() => {
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+})
+
+onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 
 const links = [
     { to: { name: 'home' }, label: 'About' },
@@ -19,7 +30,7 @@ watch(() => route.fullPath, () => { open.value = false })
 </script>
 
 <template>
-    <header class="site-header">
+    <header class="site-header" :class="{ 'is-scrolled': scrolled }">
         <div class="shell bar">
             <RouterLink :to="{ name: 'home' }" class="brand">
                 <span class="brand-name">{{ profile.name }}</span>
@@ -53,6 +64,12 @@ watch(() => route.fullPath, () => { open.value = false })
     background: var(--bg-veil);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
+    transition: border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.site-header.is-scrolled {
+    border-bottom-color: var(--line-strong);
+    box-shadow: 0 12px 30px -24px rgba(0, 0, 0, .95);
 }
 
 .bar {
@@ -137,21 +154,41 @@ watch(() => route.fullPath, () => { open.value = false })
 }
 
 .nav-link {
+    position: relative;
     display: block;
     padding: .55rem .25rem;
     color: var(--text-dim);
     font-family: var(--font-display);
     font-size: .95rem;
-    border-bottom: 1px solid transparent;
+    transition: color 180ms ease;
+}
+
+/* Grown from the left rather than faded in, so the hover reads as a stroke */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 240ms var(--ease-out);
 }
 
 .nav-link:hover {
     color: var(--text);
 }
 
+.nav-link:hover::after,
+.nav-link.router-link-active::after {
+    transform: scaleX(1);
+}
+
 .nav-link.router-link-active {
     color: var(--text);
-    border-bottom-color: var(--accent);
 }
 
 .sr-only {

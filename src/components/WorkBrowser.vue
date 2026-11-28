@@ -7,6 +7,20 @@ const props = defineProps({
 })
 
 const { activeTag, query, tags, results, isFiltered, reset } = useWorkFilter(props.work)
+
+// A card on its way out still occupies its grid cell, so the cards that
+// remain cannot start moving until it is finally removed — which lands as a
+// snap rather than a glide. Freezing its box and lifting it out of flow lets
+// the survivors run their move transition straight away.
+const onLeave = (el) => {
+    const { offsetWidth, offsetHeight, offsetTop, offsetLeft } = el
+
+    el.style.width = `${offsetWidth}px`
+    el.style.height = `${offsetHeight}px`
+    el.style.top = `${offsetTop}px`
+    el.style.left = `${offsetLeft}px`
+    el.style.position = 'absolute'
+}
 </script>
 
 <template>
@@ -33,11 +47,16 @@ const { activeTag, query, tags, results, isFiltered, reset } = useWorkFilter(pro
             <button v-if="isFiltered" type="button" class="clear" @click="reset">Clear filters</button>
         </p>
 
-        <ul v-if="results.length" class="results">
-            <li v-for="item in results" :key="item.id">
+        <!-- Entrance is the transition's job here, not v-reveal's. These cards
+             re-render whenever the filter changes, and a scroll-triggered reveal
+             would leave any card below the fold holding its space at zero
+             opacity — a hole in a list the count says is full. -->
+        <TransitionGroup v-if="results.length" tag="ul" name="card" class="results" appear @leave="onLeave">
+            <li v-for="(item, index) in results" :key="item.id"
+                :style="{ '--card-delay': `${Math.min(index, 5) * 70}ms` }">
                 <WorkCard :item="item" />
             </li>
-        </ul>
+        </TransitionGroup>
 
         <p v-else class="empty panel">
             Nothing matches that. <button type="button" class="clear" @click="reset">Show everything</button>
@@ -115,6 +134,7 @@ const { activeTag, query, tags, results, isFiltered, reset } = useWorkFilter(pro
 }
 
 .results {
+    position: relative;
     display: grid;
     gap: 1rem;
 }

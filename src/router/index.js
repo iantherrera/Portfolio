@@ -30,7 +30,14 @@ const router = createRouter({
     routes,
     scrollBehavior(to, from, savedPosition) {
         if (savedPosition) return savedPosition
-        if (to.hash) return { el: to.hash, behavior: 'smooth' }
+
+        // CSS scroll-behavior does not govern a scroll the router performs, so
+        // prefers-reduced-motion has to be honoured here as well
+        if (to.hash) {
+            const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            return { el: to.hash, behavior: smooth ? 'smooth' : 'auto' }
+        }
+
         return { top: 0 }
     }
 })

@@ -28,6 +28,24 @@ defineProps({
 <style scoped>
 .card {
     overflow: hidden;
+    /* This card does carry a link, so a lift is an honest affordance here */
+    transition: transform 280ms var(--ease-out), border-color 260ms ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card:hover .repo {
+    color: var(--text);
+}
+
+.shot {
+    transition: transform 600ms var(--ease-out);
+}
+
+.card:hover .shot {
+    transform: scale(1.03);
 }
 
 .shot {

@@ -10,6 +10,9 @@ const selected = ref(null)
 // Remembers the thumbnail that opened the lightbox, so focus can go back to it
 const opener = ref(null)
 
+// Capped so the last thumbnail in a long grid is not still waiting to appear
+const revealDelay = (index) => Math.min(index, 7) * 80
+
 const open = (piece, event) => {
     opener.value = event.currentTarget
     selected.value = piece
@@ -24,7 +27,7 @@ const close = () => {
 <template>
     <div class="gallery">
         <ul class="grid">
-            <li v-for="piece in pieces" :key="piece.src">
+            <li v-for="(piece, index) in pieces" :key="piece.src" v-reveal="revealDelay(index)">
                 <button type="button" class="thumb" :aria-label="`Enlarge: ${piece.alt}`"
                     @click="open(piece, $event)">
                     <img :src="piece.src" :alt="piece.alt" loading="lazy">

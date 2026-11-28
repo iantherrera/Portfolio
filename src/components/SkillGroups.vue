@@ -6,7 +6,7 @@ defineProps({
 
 <template>
     <div class="groups">
-        <div v-for="group in groups" :key="group.id" class="group">
+        <div v-for="(group, index) in groups" :key="group.id" v-reveal="index * 100" class="group">
             <h3 class="label">{{ group.label }}</h3>
             <ul class="chip-row">
                 <li v-for="item in group.items" :key="item" class="chip">{{ item }}</li>
