@@ -17,9 +17,8 @@ const featured = work.slice(0, 3)
             <span v-reveal class="eyebrow">A sample</span>
             <h2 v-reveal="60" id="featured-title" class="section-title">What that looked like in practice</h2>
             <p v-reveal="120" class="section-lead">
-                All of it on one platform: a virtual power plant built from thousands of devices in
-                people’s homes, where a slow page wastes a manager’s morning and a duplicate payment
-                costs a utility real money.
+                All of it on one platform, where a slow page wastes a manager’s morning and a duplicate
+                payment costs a utility real money.
             </p>
 
             <ul class="preview">

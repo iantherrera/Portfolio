@@ -6,8 +6,8 @@ const profile = {
     role: 'Software Engineer',
     headline: 'I build resilient web applications that stay correct under load.',
     summary:
-        'Three and a half years building a demand response platform for utilities, their customers and ' +
-        'thousands of managed devices — intern to Software Engineer in that time. I’m at my best ' +
+        'Three and a half years building a SaaS platform for utilities, their customers and thousands of ' +
+        'connected devices — intern to Software Engineer in that time. I’m at my best ' +
         'resolving the unglamorous problems: the page that takes minutes to load, the payment that must ' +
         'not run twice, the device that stops responding.',
     location: 'Jeffersonville, Indiana — Louisville metro',
@@ -50,17 +50,17 @@ const work = [
     },
     {
         id: 'vehicle-integrations',
-        title: 'Cars as grid resources',
+        title: 'Cars as connected devices',
         org: 'Virtual Peaker',
         tags: ['Integrations'],
         problem:
-            'An electric vehicle is only useful to a utility once the platform can talk to it, and every ' +
-            'manufacturer exposes a different API.',
+            'A vehicle is only a usable device once the platform can talk to it, and every manufacturer ' +
+            'exposes a different API.',
         approach:
             'Engineered the Smartcar and Tesla integrations: connect a vehicle during signup, determine ' +
             'incentive eligibility from it, and trigger the messaging that follows.',
         result: 'Vehicles enrolled at signup and paid like any other device.',
-        stack: ['Smartcar API', 'Tesla API', 'Telematics', 'Node.js', 'Vue']
+        stack: ['Smartcar API', 'Tesla API', 'Node.js', 'Vue']
     },
     {
         id: 'messaging',
@@ -68,8 +68,8 @@ const work = [
         org: 'Virtual Peaker',
         tags: ['Integrations', 'Back end'],
         problem:
-            'When a demand response event starts, thousands of customers need to hear about it inside the ' +
-            'same few minutes. At that scale the queue is the product.',
+            'When an event starts, thousands of customers need to hear about it inside the same few ' +
+            'minutes. At that scale the queue is the product.',
         approach:
             'Built and supported every utility-to-customer message on the platform, with Twilio for delivery ' +
             'and AWS SQS for queueing.',
