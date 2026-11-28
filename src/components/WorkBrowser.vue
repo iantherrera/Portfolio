@@ -8,10 +8,9 @@ const props = defineProps({
 
 const { activeTag, query, tags, results, isFiltered, reset } = useWorkFilter(props.work)
 
-// A card on its way out still occupies its grid cell, so the cards that
-// remain cannot start moving until it is finally removed — which lands as a
-// snap rather than a glide. Freezing its box and lifting it out of flow lets
-// the survivors run their move transition straight away.
+// A leaving card still occupies its grid cell, so the survivors cannot start
+// moving until it is removed — a snap rather than a glide. Freezing its box
+// and lifting it out of flow lets their move transition run straight away.
 const onLeave = (el) => {
     const { offsetWidth, offsetHeight, offsetTop, offsetLeft } = el
 
@@ -47,10 +46,9 @@ const onLeave = (el) => {
             <button v-if="isFiltered" type="button" class="clear" @click="reset">Clear filters</button>
         </p>
 
-        <!-- Entrance is the transition's job here, not v-reveal's. These cards
-             re-render whenever the filter changes, and a scroll-triggered reveal
-             would leave any card below the fold holding its space at zero
-             opacity — a hole in a list the count says is full. -->
+        <!-- Entrance belongs to the transition, not v-reveal: these cards
+             re-render on every filter change, and a scroll-triggered reveal
+             leaves any card below the fold holding its space at zero opacity -->
         <TransitionGroup v-if="results.length" tag="ul" name="card" class="results" appear @leave="onLeave">
             <li v-for="(item, index) in results" :key="item.id"
                 :style="{ '--card-delay': `${Math.min(index, 5) * 70}ms` }">

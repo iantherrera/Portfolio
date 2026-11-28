@@ -1,20 +1,8 @@
 import { onBeforeUnmount, onMounted } from 'vue'
 
-// Drifts an element against the page as it scrolls, so the hero has a little
-// depth rather than moving as one flat sheet.
-//
-// Notes on the choices here:
-//
-// - Scroll handlers are the usual source of jank, so the listener is passive
-//   and never does more than schedule a single animation frame.
-// - Only transform is touched, which the compositor can handle without
-//   laying the page out again.
-// - It is off under prefers-reduced-motion, and off on narrow screens where
-//   the element is small and the effect would only be noise.
-//
-// The target must not also carry a CSS animation that sets transform: an
-// animation with fill-mode "both" keeps applying its final frame afterwards
-// and would quietly win over the inline style written here.
+// The target must not also carry a CSS animation that sets transform: fill-mode
+// "both" keeps reapplying the animation's final frame, which silently beats the
+// inline style written here.
 export function useParallax(elementRef, options = {}) {
     const { strength = 0.1, maxShift = 40, minWidth = 880 } = options
 

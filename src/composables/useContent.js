@@ -1,6 +1,5 @@
-// Every piece of content on the site lives here, so a view is only ever
-// layout. Nothing below is reactive on its own: it is read once and the
-// components that filter it own that state themselves.
+// All site copy lives here so a view is only layout. None of it is reactive;
+// the components that filter it own that state.
 
 const profile = {
     name: 'Ian Herrera',

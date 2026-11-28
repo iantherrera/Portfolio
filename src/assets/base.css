@@ -1,5 +1,3 @@
-/* ---------------------------------------------------------------- tokens */
-
 :root {
     --bg: #070d18;
     --bg-veil: rgba(7, 13, 24, .82);
@@ -30,8 +28,6 @@
 
     --ease-out: cubic-bezier(.22, .61, .36, 1);
 }
-
-/* ------------------------------------------------------------------ base */
 
 *,
 *::before,
@@ -99,8 +95,6 @@ button {
     border-radius: 3px;
 }
 
-/* --------------------------------------------------------------- layout */
-
 .shell {
     width: 100%;
     max-width: var(--shell);
@@ -138,7 +132,6 @@ button {
     font-size: 1.05rem;
 }
 
-/* Visible only to a screen reader, and to anyone tabbing to it */
 .skip-link {
     position: absolute;
     left: var(--gutter);
@@ -157,8 +150,6 @@ button {
     color: var(--accent-ink);
 }
 
-/* ------------------------------------------------------------ components */
-
 .panel {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -166,8 +157,8 @@ button {
     transition: border-color 260ms ease;
 }
 
-/* An ambient response rather than a lift: these panels are not all clickable,
-   and a card that rises under the cursor promises something to click */
+/* Not a lift: these panels are not all clickable, and a card that rises under
+   the cursor promises something to click */
 .panel:hover {
     border-color: var(--line-strong);
 }
@@ -223,11 +214,8 @@ button {
     color: var(--accent-ink);
 }
 
-/* ---------------------------------------------------------------- motion */
-
-/* Scroll reveal. The hidden state is applied by JavaScript (see
-   directives/reveal.js) and never by this stylesheet, so an element is
-   visible unless the script that hides it is also running to show it again. */
+/* The hidden state is applied by directives/reveal.js, never here, so nothing
+   is hidden unless the script that reveals it is also running */
 .reveal {
     opacity: 0;
     transform: translateY(28px) scale(.985);
@@ -241,7 +229,7 @@ button {
     transform: none;
 }
 
-/* Hero entrance. Above the fold, so it plays on load rather than on scroll. */
+/* Above the fold, so it plays on load rather than on scroll */
 @keyframes riseIn {
     from {
         opacity: 0;
@@ -259,9 +247,6 @@ button {
     animation-delay: var(--rise-delay, 0ms);
 }
 
-/* Filtering the work list. Entering is left to v-reveal so a card below the
-   fold still waits to be scrolled to; this governs what leaves and, more
-   visibly, how the survivors glide into their new positions. */
 .card-enter-active {
     transition:
         opacity 460ms var(--ease-out) var(--card-delay, 0ms),
@@ -286,8 +271,8 @@ button {
     transform: scale(.96);
 }
 
-/* Route change: leaving is quicker than arriving, so the incoming page does
-   not feel like it is waiting for the old one to get out of the way. */
+/* Leaving is quicker than arriving, so the incoming page does not feel like
+   it is waiting for the old one to get out of the way */
 .fade-enter-active {
     transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out);
 }
@@ -317,21 +302,19 @@ button {
         scroll-behavior: auto !important;
     }
 
-    /* The directive already skips the hidden state, but if a .reveal class
-       ever survives, reduced motion must not mean missing content */
+    /* The directive already skips this, but reduced motion must never mean
+       missing content */
     .reveal {
         opacity: 1;
         transform: none;
     }
 
-    /* animation-fill-mode is "both", so a delay would hold the element at its
-       invisible start frame even once the duration is reduced to nothing */
+    /* fill-mode is "both", so a delay holds the element at its invisible first
+       frame even once the duration is gone. Same trap for the cards below. */
     .rise-in {
         animation-delay: 0ms !important;
     }
 
-    /* Same trap for the staggered cards: the duration above collapses but the
-       delay does not, which would hold each card invisible before it snaps in */
     .card-enter-active {
         transition-delay: 0ms !important;
     }

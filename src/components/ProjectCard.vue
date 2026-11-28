@@ -29,7 +29,6 @@ defineProps({
 <style scoped>
 .card {
     overflow: hidden;
-    /* This card does carry a link, so a lift is an honest affordance here */
     transition: transform 280ms var(--ease-out), border-color 260ms ease;
 }
 

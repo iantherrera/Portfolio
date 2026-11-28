@@ -6,7 +6,6 @@ import { useContent } from '../composables/useContent.js'
 
 const { experience, education, skills, about, work } = useContent()
 
-// The landing page previews the work rather than repeating it
 const featured = work.slice(0, 3)
 </script>
 

@@ -21,7 +21,6 @@ import SiteFooter from './components/SiteFooter.vue'
 
 <style scoped>
 main {
-    /* The header is sticky, so the landing section needs to clear it */
     min-height: 60vh;
 }
 

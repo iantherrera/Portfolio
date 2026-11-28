@@ -1,14 +1,9 @@
-// v-reveal — fades an element up as it scrolls into view.
+// v-reveal — fades an element up as it scrolls into view, after an optional
+// delay in milliseconds: v-reveal="120".
 //
-// Two deliberate choices keep this from hiding content it should not:
-//
-// 1. The hidden state is applied by JavaScript, never by the stylesheet. An
-//    element is visible until this directive takes over, so a blocked or
-//    failed script leaves a readable page rather than a blank one.
-// 2. Under prefers-reduced-motion the directive does nothing at all — no
-//    class, no observer — so the content is simply there.
-//
-// An optional numeric value staggers the reveal: v-reveal="120" waits 120ms.
+// The hidden state is applied here rather than in the stylesheet, and skipped
+// altogether under prefers-reduced-motion, so no content is left invisible by
+// a script that never ran.
 
 const prefersReducedMotion = () =>
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
@@ -27,10 +22,8 @@ const getObserver = () => {
                 observer.unobserve(entry.target)
             }
         },
-        // No negative rootMargin, and no threshold. Shrinking the root looks
-        // tidier when scrolling, but it carves out a dead band at the bottom
-        // of the viewport where an element is plainly on screen and still
-        // sitting at zero opacity. Anything that touches the viewport reveals.
+        // A negative rootMargin or a threshold above zero carves out a band at
+        // the bottom of the viewport where content is on screen yet still hidden
         { rootMargin: '0px', threshold: 0 }
     )
 

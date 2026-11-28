@@ -2,7 +2,6 @@
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 const props = defineProps({
-    // The piece being shown, or null when the lightbox is closed
     piece: { type: Object, default: null }
 })
 
@@ -13,9 +12,8 @@ const dialog = ref(null)
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
 
-// aria-modal tells assistive technology that the rest of the page is
-// unavailable. Tab has to agree with that, or a keyboard user walks straight
-// out of the dialog into a gallery they cannot see.
+// aria-modal tells assistive technology the rest of the page is unavailable.
+// Tab has to agree, or a keyboard user walks out into a gallery they cannot see.
 const trapTab = (event) => {
     const root = dialog.value
     if (!root) return
@@ -49,8 +47,8 @@ const onKeydown = (event) => {
     else if (event.key === 'Tab') trapTab(event)
 }
 
-// The page behind a modal should not scroll. Hiding the scrollbar reclaims
-// its width, so the gap is paid back as padding to stop the page lurching.
+// Hiding the scrollbar reclaims its width, so it is paid back as padding to
+// stop the page lurching sideways.
 let restoreOverflow = ''
 let restorePadding = ''
 let locked = false
@@ -73,8 +71,6 @@ const unlockScroll = () => {
     locked = false
 }
 
-// Opening moves focus into the dialog, so the next Tab or Escape lands here
-// rather than back in the grid behind it
 watch(
     () => props.piece,
     async (piece) => {
@@ -87,8 +83,8 @@ watch(
         await nextTick()
         closeButton.value?.focus()
     },
-    // Also covers mounting with a piece already set, which would otherwise
-    // open the dialog over a page that is still scrollable
+    // Covers mounting with a piece already set, which would otherwise open
+    // over a page that is still scrollable
     { immediate: true }
 )
 
@@ -170,8 +166,6 @@ figcaption {
     text-align: center;
 }
 
-/* The backdrop fades while the image itself comes up from slightly small, so
-   opening reads as the picture arriving rather than the screen dimming */
 .lightbox-enter-active {
     transition: opacity 240ms var(--ease-out);
 }

@@ -7,10 +7,9 @@ defineProps({
 })
 
 const selected = ref(null)
-// Remembers the thumbnail that opened the lightbox, so focus can go back to it
 const opener = ref(null)
 
-// Capped so the last thumbnail in a long grid is not still waiting to appear
+// Capped, or the last thumbnail in a long grid is still waiting to appear
 const revealDelay = (index) => Math.min(index, 7) * 80
 
 const open = (piece, event) => {

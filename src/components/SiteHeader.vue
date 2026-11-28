@@ -7,7 +7,6 @@ const { profile } = useContent()
 const route = useRoute()
 const open = ref(false)
 
-// The header is translucent; once the page moves under it, it earns an edge
 const scrolled = ref(false)
 const onScroll = () => { scrolled.value = window.scrollY > 8 }
 
@@ -25,7 +24,6 @@ const links = [
     { to: { name: 'connect' }, label: 'Connect' }
 ]
 
-// Following a link on a phone should close the menu behind it
 watch(() => route.fullPath, () => { open.value = false })
 </script>
 
@@ -163,7 +161,6 @@ watch(() => route.fullPath, () => { open.value = false })
     transition: color 180ms ease;
 }
 
-/* Grown from the left rather than faded in, so the hover reads as a stroke */
 .nav-link::after {
     content: '';
     position: absolute;

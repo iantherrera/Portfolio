@@ -21,7 +21,6 @@ const routes = [
         component: () => import('../views/ConnectView.vue'),
         meta: { title: 'Connect — Ian Herrera' }
     },
-    // Anything else is a mistyped or stale link rather than a page
     { path: '/:pathMatch(.*)*', redirect: { name: 'home' } }
 ]
 
@@ -31,8 +30,7 @@ const router = createRouter({
     scrollBehavior(to, from, savedPosition) {
         if (savedPosition) return savedPosition
 
-        // CSS scroll-behavior does not govern a scroll the router performs, so
-        // prefers-reduced-motion has to be honoured here as well
+        // CSS scroll-behavior does not govern a scroll the router performs
         if (to.hash) {
             const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
             return { el: to.hash, behavior: smooth ? 'smooth' : 'auto' }
@@ -42,8 +40,7 @@ const router = createRouter({
     }
 })
 
-// A single-page app does not change the title by itself, and the title is what
-// a browser tab, a bookmark and a shared link all show
+// A single-page app does not change the document title by itself
 router.afterEach((to) => {
     document.title = to.meta.title ?? 'Ian Herrera — Software Engineer'
 })
