@@ -7,10 +7,10 @@ const profile = {
     role: 'Software Engineer',
     headline: 'I build web applications that stay correct when they get busy.',
     summary:
-        'Three years building a demand response platform for utilities, their customers and thousands of ' +
-        'managed devices — intern to Software Engineer in that time. I’m at my best on the unglamorous ' +
-        'problems: the query that takes a minute, the payment that must not run twice, the device that ' +
-        'answers when it feels like it.',
+        'Three and a half years building a demand response platform for utilities, their customers and ' +
+        'thousands of managed devices — intern to Software Engineer in that time. I’m at my best on the ' +
+        'unglamorous problems: the query that takes a minute, the payment that must not run twice, the ' +
+        'device that answers when it feels like it.',
     location: 'Jeffersonville, Indiana — Louisville metro',
     availability: 'Open to new roles',
     headshot: '/Portfolio/images/headshot.jpg',
@@ -88,7 +88,7 @@ const work = [
         approach:
             'Overhauled the incentive program interfaces to widen what a utility could configure, and rebuilt ' +
             'the reporting around them.',
-        result: 'Participation, success and demand impact, visible to the managers running them.',
+        result: 'Participation, success and demand impact, visible to the managers running the programs.',
         stack: ['Vue', 'Node.js', 'MySQL']
     },
     {
@@ -132,7 +132,7 @@ const projects = [
             'A full-stack React application with accounts. Passwords are hashed with scrypt, each with its own ' +
             'salt and compared in constant time. Sessions live in httpOnly cookies backed by MongoDB, so a ' +
             'script on the page cannot read the credential and signing out invalidates it server-side. ' +
-            '94 tests run on every push: 66 server integration tests against a real mongod, 28 component tests.',
+            '94 tests run on every push: 66 server integration tests against a real mongod and 28 component tests.',
         stack: ['React 18', 'Vite', 'Express', 'MongoDB', 'Vitest', 'GitHub Actions'],
         image: '/Portfolio/images/projects/cinemafile.jpg',
         imageAlt:
@@ -145,10 +145,10 @@ const projects = [
         name: 'This site',
         tagline: 'The portfolio you’re reading, rebuilt as a small Vue application.',
         detail:
-            'Vue 3 with the composition API, Vue Router for the section routes, and Vite for the build. The work ' +
-            'browser filters reactively by tag and free text; the design gallery and its lightbox are components ' +
-            'with their own keyboard handling. Component tests run in Vitest, and GitHub Actions builds and ' +
-            'deploys it to Pages.',
+            'Built with Vue 3 and the composition API, Vue Router for section routes, and Vite for bundling. ' +
+            'The work browser filters reactively by tag and free text, and the design gallery and lightbox ' +
+            'handle their own keyboard navigation. Component tests run in Vitest, with GitHub Actions building ' +
+            'and deploying to Pages.',
         stack: ['Vue 3', 'Vue Router', 'Vite', 'Vitest', 'GitHub Actions'],
         image: '',
         imageAlt: '',

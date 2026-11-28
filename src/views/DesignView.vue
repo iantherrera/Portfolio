@@ -11,9 +11,9 @@ const { gallery } = useContent()
             <span class="eyebrow">Before the code</span>
             <h2 id="design-title" class="section-title">Design &amp; illustration</h2>
             <p class="section-lead">
-                I trained in Art Studio at the University of Louisville with a focus in graphic design and
-                illustration, and freelanced through the years that followed. Event posters, print
-                advertising, logos and apparel, mostly 2015 to 2018. Select any piece to enlarge it.
+                I freelanced in graphic design and illustration for years, after formal training in Art
+                Studio at the University of Louisville. Event posters, print advertising, logos and
+                apparel, mostly 2015 to 2018. Select any piece to enlarge it.
             </p>
 
             <div class="grid-wrap">

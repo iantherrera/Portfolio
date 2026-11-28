@@ -14,7 +14,7 @@ const channels = [
     <section class="section" aria-labelledby="connect-title">
         <div class="shell">
             <span class="eyebrow">Connect</span>
-            <h2 id="connect-title" class="section-title">Let's talk</h2>
+            <h2 id="connect-title" class="section-title">Let’s talk</h2>
             <p class="section-lead">
                 I’m looking for my next software engineering role — full-stack, remote or in the Louisville
                 area. Email is the fastest way to reach me, and I answer everything.

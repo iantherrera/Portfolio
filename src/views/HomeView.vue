@@ -18,7 +18,7 @@ const featured = work.slice(0, 3)
             <span class="eyebrow">A sample</span>
             <h2 id="featured-title" class="section-title">What that looked like in practice</h2>
             <p class="section-lead">
-                All of it on one platform, where a slow page wastes a manager's morning and a repeated
+                All of it on one platform, where a slow page wastes a manager’s morning and a duplicate
                 payment costs a utility real money.
             </p>
 
