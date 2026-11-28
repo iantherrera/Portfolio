@@ -27,7 +27,7 @@ Node 22 or newer.
 ```bash
 npm install
 npm run dev     # http://localhost:5173/Portfolio/
-npm test        # 29 component and composable tests
+npm test        # 52 component and composable tests
 npm run build   # production build into dist/
 ```
 
@@ -44,8 +44,25 @@ behaviour can be tested without mounting markup.
 
 **Gallery** — `GalleryGrid` holds the selection, `LightBox` renders it. Each
 thumbnail is a `<button>`, because it opens a dialog rather than navigating.
-Opening moves focus to the close control; closing returns it to the thumbnail
-that opened it; Escape and a click outside both dismiss.
+Opening moves focus to the close control and locks the page behind it, paying
+back the scrollbar width as padding so nothing shifts sideways; Tab is trapped
+inside, because `aria-modal` promises the rest of the page is unavailable;
+closing returns focus to the thumbnail that opened it. Escape and a click
+outside both dismiss.
+
+**Motion** — `v-reveal` (`src/directives/reveal.js`) fades elements up as they
+scroll in, staggered within a group, and `useParallax` drifts the hero portrait
+against the scroll. Two rules keep it honest. The hidden state is applied by
+JavaScript and never by the stylesheet, so a blocked script leaves a readable
+page rather than a blank one. And `prefers-reduced-motion` disables the lot —
+including the *delays*, since the usual global reset collapses duration but not
+delay, which would otherwise hold an element at its invisible first frame.
+
+The work list is the exception: it re-renders whenever the filter changes, so
+its entrance belongs to a `TransitionGroup` rather than to the scroll. A
+scroll-triggered reveal there left cards below the fold holding their space at
+zero opacity — a list that looked half empty while the counter said it was
+full.
 
 **Routing** — `vue-router` in history mode, with lazily imported views and a
 route guard that keeps the document title in step, since a single-page app does
@@ -62,8 +79,12 @@ npm test
 ```
 
 Vitest and Testing Library's Vue bindings against jsdom, covering the filter
-composable, the work browser's interaction, the gallery's focus handling and
-the header's menu behaviour. They run on every push and pull request.
+composable, the work browser's interaction and staggering, the gallery's focus
+handling, the lightbox's focus trap and scroll lock, the reveal directive, the
+parallax composable, and the header's menu behaviour. Several are regression
+guards for faults that only showed up against a running browser, and they name
+the fault in a comment so the next person knows what they are protecting. They
+run on every push and pull request.
 
 ## Deployment
 

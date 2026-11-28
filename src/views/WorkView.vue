@@ -10,7 +10,7 @@ const { work, projects, profile } = useContent()
     <section class="section" aria-labelledby="work-title">
         <div class="shell">
             <span v-reveal class="eyebrow">Selected work</span>
-            <h2 v-reveal="60" id="work-title" class="section-title">What I shipped at Virtual Peaker</h2>
+            <h1 v-reveal="60" id="work-title" class="section-title">What I shipped at Virtual Peaker</h1>
             <p v-reveal="120" class="section-lead">
                 A demand response platform serving several utilities, their customers, and thousands of
                 managed devices. The code is proprietary, so what follows is the problem and what changed —

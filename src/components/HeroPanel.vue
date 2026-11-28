@@ -32,8 +32,7 @@ useParallax(portrait, { strength: 0.14, maxShift: 56 })
             </div>
 
             <figure class="portrait rise-in" style="--rise-delay: 140ms">
-                <img ref="portrait" :src="profile.headshot" :alt="`Photograph of ${profile.name}`" width="420"
-                    height="560">
+                <img ref="portrait" :src="profile.headshot" :alt="`Photograph of ${profile.name}`" width="800" height="800">
             </figure>
         </div>
     </section>

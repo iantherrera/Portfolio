@@ -7,6 +7,9 @@
     --surface-2: #121f35;
     --line: #1e3050;
     --line-strong: #2d4a74;
+    /* Interactive controls are bounded only by their border, so it has to
+       clear WCAG's 3:1 for non-text contrast. --line-strong does not. */
+    --line-control: #44699c;
 
     --text: #e8f1f9;
     --text-dim: #93a8c4;
@@ -192,7 +195,7 @@ button {
     align-items: center;
     gap: .45rem;
     padding: .6rem 1.15rem;
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--line-control);
     border-radius: 999px;
     background: transparent;
     color: var(--text);

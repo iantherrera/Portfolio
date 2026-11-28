@@ -82,7 +82,7 @@ const onLeave = (el) => {
 
 .tag {
     padding: .3em .85em;
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--line-control);
     border-radius: 999px;
     background: var(--surface);
     color: var(--text-dim);
@@ -105,7 +105,7 @@ const onLeave = (el) => {
 .search input {
     width: min(100%, 280px);
     padding: .5rem .85rem;
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--line-control);
     border-radius: 999px;
     background: var(--surface);
     color: var(--text);

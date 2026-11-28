@@ -9,7 +9,7 @@ const { gallery } = useContent()
     <section class="section" aria-labelledby="design-title">
         <div class="shell">
             <span v-reveal class="eyebrow">Before the code</span>
-            <h2 v-reveal="60" id="design-title" class="section-title">Design &amp; illustration</h2>
+            <h1 v-reveal="60" id="design-title" class="section-title">Design &amp; illustration</h1>
             <p v-reveal="120" class="section-lead">
                 I freelanced in graphic design and illustration for years, after formal training in Art
                 Studio at the University of Louisville. Event posters, print advertising, logos and

@@ -6,7 +6,8 @@ defineProps({
 
 <template>
     <article class="panel card">
-        <img v-if="project.image" class="shot" :src="project.image" :alt="project.imageAlt" loading="lazy">
+        <img v-if="project.image" class="shot" :src="project.image" :alt="project.imageAlt" width="800"
+            height="500" loading="lazy">
 
         <div class="body">
             <h3 class="name">{{ project.name }}</h3>
@@ -40,20 +41,17 @@ defineProps({
     color: var(--text);
 }
 
-.shot {
-    transition: transform 600ms var(--ease-out);
-}
-
 .card:hover .shot {
     transform: scale(1.03);
 }
 
 .shot {
     width: 100%;
-    max-height: 260px;
+    height: 260px;
     object-fit: cover;
     object-position: top;
     border-bottom: 1px solid var(--line);
+    transition: transform 600ms var(--ease-out);
 }
 
 .body {

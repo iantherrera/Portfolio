@@ -106,7 +106,7 @@ watch(() => route.fullPath, () => { open.value = false })
     place-items: center;
     width: 42px;
     height: 42px;
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--line-control);
     border-radius: var(--radius-sm);
     background: transparent;
 }
