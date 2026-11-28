@@ -4,12 +4,12 @@
 const profile = {
     name: 'Ian Herrera',
     role: 'Software Engineer',
-    headline: 'I build web applications that stay correct when they get busy.',
+    headline: 'I build resilient web applications that stay correct under load.',
     summary:
         'Three and a half years building a demand response platform for utilities, their customers and ' +
-        'thousands of managed devices — intern to Software Engineer in that time. I’m at my best on the ' +
-        'unglamorous problems: the query that takes a minute, the payment that must not run twice, the ' +
-        'device that answers when it feels like it.',
+        'thousands of managed devices — intern to Software Engineer in that time. I’m at my best ' +
+        'resolving the unglamorous problems: the page that takes minutes to load, the payment that must ' +
+        'not run twice, the device that stops responding.',
     location: 'Jeffersonville, Indiana — Louisville metro',
     availability: 'Open to new roles',
     headshot: '/Portfolio/images/headshot.jpg',
@@ -60,7 +60,7 @@ const work = [
             'Engineered the Smartcar and Tesla integrations: connect a vehicle during signup, determine ' +
             'incentive eligibility from it, and trigger the messaging that follows.',
         result: 'Vehicles enrolled at signup and paid like any other device.',
-        stack: ['Smartcar API', 'Tesla API', 'Node.js', 'Vue']
+        stack: ['Smartcar API', 'Tesla API', 'Telematics', 'Node.js', 'Vue']
     },
     {
         id: 'messaging',
@@ -177,7 +177,7 @@ const experience = [
         points: [
             'Delivered full-stack features across four web apps: utility platform, homeowner app, signup portal, admin tool',
             'Engineered device integrations determining incentive eligibility, including Smartcar and Tesla vehicles',
-            'Owned incentive processing from per-utility configuration through distribution via Tango',
+            'Owned incentive processing in Relay, the customer engagement suite, from per-utility configuration through distribution via Tango',
             'Built and supported all utility-to-customer messaging on Twilio and AWS SQS'
         ]
     },

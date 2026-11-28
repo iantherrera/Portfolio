@@ -12,9 +12,13 @@ const { work, projects, profile } = useContent()
             <span v-reveal class="eyebrow">Selected work</span>
             <h1 v-reveal="60" id="work-title" class="section-title">What I shipped at Virtual Peaker</h1>
             <p v-reveal="120" class="section-lead">
-                A demand response platform serving several utilities, their customers, and thousands of
-                managed devices. The code is proprietary, so what follows is the problem and what changed —
-                filter by the part of the stack you care about.
+                Virtual Peaker's platform turns thousands of behind-the-meter devices into virtual power
+                plants for several utilities and their customers. My team owned <a
+                    href="https://virtual-peaker.com/platform/customer-engagement-suite/" target="_blank"
+                    rel="noopener">Relay</a>, its customer
+                engagement suite: device enrollment, incentive processing and customer messaging. The code
+                is proprietary, so what follows is the problem and what changed — filter by the part of
+                the stack you care about.
             </p>
 
             <div class="browser-wrap">
