@@ -10,10 +10,10 @@ const { work, projects, profile } = useContent()
     <section class="section" aria-labelledby="work-title">
         <div class="shell">
             <span class="eyebrow">Selected work</span>
-            <h2 id="work-title" class="section-title">Six things I shipped at Virtual Peaker</h2>
+            <h2 id="work-title" class="section-title">What I shipped at Virtual Peaker</h2>
             <p class="section-lead">
-                A demand response platform serving several utilities, thousands of their customers and thousands
-                of managed devices. The code is proprietary, so these are the problems and what changed —
+                A demand response platform serving several utilities, their customers, and thousands of
+                managed devices. The code is proprietary, so what follows is the problem and what changed —
                 filter by the part of the stack you care about.
             </p>
 
@@ -28,8 +28,8 @@ const { work, projects, profile } = useContent()
             <span class="eyebrow">Personal projects</span>
             <h2 id="projects-title" class="section-title">Code you can actually read</h2>
             <p class="section-lead">
-                Both of these are public on
-                <a :href="profile.github" target="_blank" rel="noopener">GitHub</a>.
+                Everything above sits in a private repository. These two do not — both are public on
+                <a :href="profile.github" target="_blank" rel="noopener">GitHub</a>, tests and all.
             </p>
 
             <ul class="projects">

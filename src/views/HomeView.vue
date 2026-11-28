@@ -15,10 +15,10 @@ const featured = work.slice(0, 3)
 
     <section class="section" aria-labelledby="featured-title">
         <div class="shell">
-            <span class="eyebrow">Selected work</span>
+            <span class="eyebrow">A sample</span>
             <h2 id="featured-title" class="section-title">What that looked like in practice</h2>
             <p class="section-lead">
-                Three years of it, on a platform where a slow page wastes a manager's morning and a repeated
+                All of it on one platform, where a slow page wastes a manager's morning and a repeated
                 payment costs a utility real money.
             </p>
 
@@ -32,7 +32,7 @@ const featured = work.slice(0, 3)
                 </li>
             </ul>
 
-            <RouterLink :to="{ name: 'work' }" class="btn">All six, in detail</RouterLink>
+            <RouterLink :to="{ name: 'work' }" class="btn">All {{ work.length }}, in detail</RouterLink>
         </div>
     </section>
 
@@ -57,7 +57,7 @@ const featured = work.slice(0, 3)
     <section class="section" aria-labelledby="about-title">
         <div class="shell">
             <span class="eyebrow">About</span>
-            <h2 id="about-title" class="section-title">The long way round</h2>
+            <h2 id="about-title" class="section-title">How I got here</h2>
             <div class="prose">
                 <p v-for="(paragraph, index) in about" :key="index">{{ paragraph }}</p>
             </div>
