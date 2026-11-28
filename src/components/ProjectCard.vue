@@ -19,7 +19,7 @@ defineProps({
             </ul>
 
             <a class="repo" :href="project.repo" target="_blank" rel="noopener"
-                :aria-label="`View the ${project.name} repository on GitHub`">
+                :aria-label="`View the ${project.name} repository on GitHub (opens in a new tab)`">
                 View repository &rarr;
             </a>
         </div>

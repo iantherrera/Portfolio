@@ -188,15 +188,6 @@ watch(() => route.fullPath, () => { open.value = false })
     color: var(--text);
 }
 
-.sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-}
-
 @media (min-width: 720px) {
     .toggle {
         display: none;

@@ -25,7 +25,8 @@ const channels = [
                     class="panel row">
                     <span class="label">{{ channel.label }}</span>
                     <a :href="channel.href" :target="channel.id === 'email' ? null : '_blank'"
-                        :rel="channel.id === 'email' ? null : 'noopener'">{{ channel.value }}</a>
+                        :rel="channel.id === 'email' ? null : 'noopener'">{{ channel.value }}<span
+                            v-if="channel.id !== 'email'" class="sr-only"> (opens in a new tab)</span></a>
                 </li>
                 <li v-reveal="330" class="panel row">
                     <span class="label">Based in</span>

@@ -11,8 +11,8 @@ const year = new Date().getFullYear()
             <p class="copy">&copy; {{ year }} {{ profile.name }}</p>
             <ul class="links">
                 <li><a :href="`mailto:${profile.email}`">Email</a></li>
-                <li><a :href="profile.github" target="_blank" rel="noopener">GitHub</a></li>
-                <li><a :href="profile.linkedin" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a :href="profile.github" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li><a :href="profile.linkedin" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
         </div>
     </footer>
