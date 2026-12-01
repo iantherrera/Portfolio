@@ -105,7 +105,25 @@ button {
 }
 
 .section {
+    position: relative;
     padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+/* Every section repeats the gesture the hero used to own alone: grid at the
+   top edge, gone by 70% of the height. No isolation here — it would trap the
+   lightbox in the section's stacking context, under the header. */
+.section::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+    -webkit-mask-image: linear-gradient(to bottom, #000, transparent 70%);
+    mask-image: linear-gradient(to bottom, #000, transparent 70%);
 }
 
 .section+.section {
