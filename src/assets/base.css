@@ -349,7 +349,18 @@ button {
     }
 }
 
-/* Only ever rendered inside <noscript>, where none of the app's layout exists */
+/* Shown only when the app is not there: scripting off, or the bundle never
+   arrived. Hidden by this rule, so if the stylesheet fails too it falls back to
+   visible — unstyled content beats a blank page. */
+.fallback {
+    display: none;
+}
+
+.app-failed .fallback {
+    display: block;
+}
+
+/* None of the app's layout exists around this, so it carries its own */
 .noscript {
     width: 100%;
     max-width: 58ch;

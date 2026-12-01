@@ -29,11 +29,13 @@
 <body>
     <div id="app"></div>
 
-    <!-- The stylesheet loads independently of the bundle, so this inherits the
-         site's type and colour. It exists because a blank page is the worst
-         thing a portfolio can show: a blocked bundle, a proxy that strips
-         modules, or scripts turned off should still leave a way to reach me. -->
-    <noscript>
+    <!-- A blank page is the worst thing a portfolio can show, and there are two
+         ways to get one: scripting turned off, and scripting on with the module
+         never arriving. <noscript> only covers the first, so the markup lives
+         here in the open and each case reveals it — a <style> inside <noscript>
+         below, or the mount check after it. If the stylesheet itself fails, no
+         rule hides this and it simply shows, which is the right outcome. -->
+    <div class="fallback">
         <div class="noscript">
             <h1>Ian Herrera</h1>
             <p class="noscript-role">Full-Stack Software Engineer &middot; Jeffersonville, Indiana</p>
@@ -50,9 +52,28 @@
             </ul>
             <p class="noscript-note">The rest of this site needs JavaScript. The r&eacute;sum&eacute; above does not.</p>
         </div>
+    </div>
+
+    <noscript>
+        <style>
+            .fallback {
+                display: block;
+            }
+        </style>
     </noscript>
 
     <script type="module" src="/src/main.js"></script>
+
+    <!-- Classic, not a module, so a bundle that never loads cannot take this
+         with it. If nothing has mounted by now the app is not coming. -->
+    <script>
+        setTimeout(function () {
+            var app = document.getElementById('app')
+            if (app && app.children.length === 0) {
+                document.documentElement.className += ' app-failed'
+            }
+        }, 5000)
+    </script>
 </body>
 
 </html>
