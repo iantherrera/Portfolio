@@ -1,28 +1,30 @@
 :root {
-    --bg: #070d18;
-    --bg-veil: rgba(7, 13, 24, .82);
-    --surface: #0d1626;
-    --surface-2: #121f35;
-    --line: #1e3050;
-    --line-strong: #2d4a74;
+    --bg: #0b1a2b;
+    --bg-veil: rgba(11, 26, 43, .85);
+    --surface: #10243a;
+    --surface-2: #16304b;
+    --line: #1e3b57;
+    --line-strong: #2b5278;
+    --grid: rgba(79, 195, 247, .08);
     /* Interactive controls are bounded only by their border, so it has to
        clear WCAG's 3:1 for non-text contrast. --line-strong does not. */
-    --line-control: #44699c;
+    --line-control: #3f7aa8;
 
-    --text: #e8f1f9;
-    --text-dim: #93a8c4;
-    --text-faint: #6c82a0;
+    --text: #dce9f5;
+    --text-dim: #7fa0be;
+    --text-faint: #7799b8;
 
-    --accent: #5cc8ee;
-    --accent-deep: #1d6c91;
-    --accent-ink: #04141f;
-    --warm: #f2994a;
+    --accent: #4fc3f7;
+    --accent-deep: #1b7fa8;
+    --accent-ink: #07131f;
 
     --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
     --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    /* the annotation layer: labels, tags, figures — never running text */
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    --radius: 14px;
-    --radius-sm: 8px;
+    --radius: 0px;
+    --radius-sm: 0px;
     --shell: 1140px;
     --gutter: 16px;
 
@@ -113,10 +115,10 @@ button {
 .eyebrow {
     display: block;
     margin-bottom: .9rem;
-    font-family: var(--font-display);
-    font-size: .78rem;
+    font-family: var(--font-mono);
+    font-size: .72rem;
     font-weight: 500;
-    letter-spacing: .2em;
+    letter-spacing: .18em;
     text-transform: uppercase;
     color: var(--accent);
 }
@@ -174,12 +176,13 @@ button {
 
 .chip {
     display: inline-block;
-    padding: .18em .7em;
+    padding: .2em .6em;
     border: 1px solid var(--line-strong);
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--surface-2);
     color: var(--text-dim);
-    font-size: .8rem;
+    font-family: var(--font-mono);
+    font-size: .74rem;
     font-weight: 500;
     white-space: nowrap;
 }
@@ -196,7 +199,7 @@ button {
     gap: .45rem;
     padding: .6rem 1.15rem;
     border: 1px solid var(--line-control);
-    border-radius: 999px;
+    border-radius: 0;
     background: transparent;
     color: var(--text);
     font-family: var(--font-display);

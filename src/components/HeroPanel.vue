@@ -39,6 +39,26 @@ useParallax(portrait, { strength: 0.14, maxShift: 56 })
 </template>
 
 <style scoped>
+.hero {
+    position: relative;
+    isolation: isolate;
+}
+
+/* The grid belongs where there is room for it. It stops before the work
+   sections, where it would only sit behind dense prose. */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+    -webkit-mask-image: linear-gradient(to bottom, #000, transparent 88%);
+    mask-image: linear-gradient(to bottom, #000, transparent 88%);
+}
+
 .grid {
     display: grid;
     gap: clamp(1.5rem, 5vw, 3rem);
@@ -50,12 +70,12 @@ useParallax(portrait, { strength: 0.14, maxShift: 56 })
     align-items: center;
     gap: .5rem;
     margin-bottom: 1.1rem;
-    padding: .3rem .85rem;
+    padding: .3rem .8rem;
     border: 1px solid var(--line-strong);
-    border-radius: 999px;
     background: var(--surface);
     color: var(--text-dim);
-    font-size: .82rem;
+    font-family: var(--font-mono);
+    font-size: .76rem;
     letter-spacing: .04em;
 }
 

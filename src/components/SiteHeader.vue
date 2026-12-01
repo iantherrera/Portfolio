@@ -93,7 +93,8 @@ watch(() => route.fullPath, () => { open.value = false })
 }
 
 .brand-role {
-    font-size: .76rem;
+    font-family: var(--font-mono);
+    font-size: .7rem;
     letter-spacing: .16em;
     text-transform: uppercase;
     color: var(--text-faint);

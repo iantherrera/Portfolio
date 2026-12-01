@@ -66,7 +66,8 @@ defineProps({
 
 .period {
     color: var(--text-faint);
-    font-size: .85rem;
+    font-family: var(--font-mono);
+    font-size: .78rem;
     font-variant-numeric: tabular-nums;
 }
 
@@ -104,6 +105,7 @@ defineProps({
 }
 
 .edu-title {
+    font-family: var(--font-mono);
     margin-top: 2.25rem;
     margin-bottom: .9rem;
     font-size: 1rem;

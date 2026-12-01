@@ -41,7 +41,8 @@ defineProps({
 }
 
 .org {
-    font-size: .78rem;
+    font-family: var(--font-mono);
+    font-size: .72rem;
     letter-spacing: .16em;
     text-transform: uppercase;
     color: var(--text-faint);
@@ -58,8 +59,8 @@ defineProps({
 }
 
 dt {
-    font-family: var(--font-display);
-    font-size: .74rem;
+    font-family: var(--font-mono);
+    font-size: .7rem;
     font-weight: 500;
     letter-spacing: .16em;
     text-transform: uppercase;

@@ -79,12 +79,13 @@ const onLeave = (el) => {
 }
 
 .tag {
-    padding: .3em .85em;
+    padding: .3em .8em;
     border: 1px solid var(--line-control);
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--surface);
     color: var(--text-dim);
-    font-size: .85rem;
+    font-family: var(--font-mono);
+    font-size: .78rem;
     transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
 }
 
@@ -100,15 +101,21 @@ const onLeave = (el) => {
     font-weight: 600;
 }
 
+.search {
+    /* grows to fill the row instead of shrinking to its placeholder */
+    flex: 1 1 220px;
+    max-width: 330px;
+}
+
 .search input {
-    width: min(100%, 280px);
+    width: 100%;
     padding: .5rem .85rem;
     border: 1px solid var(--line-control);
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--surface);
     color: var(--text);
-    font: inherit;
-    font-size: .9rem;
+    font-family: var(--font-mono);
+    font-size: .82rem;
 }
 
 .search input::placeholder {
@@ -118,7 +125,8 @@ const onLeave = (el) => {
 .count {
     margin-bottom: 1.1rem;
     color: var(--text-faint);
-    font-size: .85rem;
+    font-family: var(--font-mono);
+    font-size: .78rem;
 }
 
 .clear {

@@ -55,8 +55,8 @@ const channels = [
 }
 
 .label {
-    font-family: var(--font-display);
-    font-size: .76rem;
+    font-family: var(--font-mono);
+    font-size: .72rem;
     font-weight: 500;
     letter-spacing: .16em;
     text-transform: uppercase;
