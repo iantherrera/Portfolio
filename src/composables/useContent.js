@@ -133,7 +133,7 @@ const projects = [
             'A full-stack React application with accounts. Passwords are hashed with scrypt, each with its own ' +
             'salt and compared in constant time. Sessions live in httpOnly cookies backed by MongoDB, so a ' +
             'script on the page cannot read the credential and signing out invalidates it server-side. ' +
-            '108 tests run on every push: 66 server integration tests against a real mongod and 42 component tests.',
+            'Server integration tests against a real mongod and component tests both run on every push.',
         stack: ['React 18', 'Vite', 'Express', 'MongoDB', 'Vitest', 'GitHub Actions'],
         image: '/Portfolio/images/projects/cinemafile.jpg',
         imageAlt:
