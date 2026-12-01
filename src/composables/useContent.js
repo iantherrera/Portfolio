@@ -260,7 +260,11 @@ const experience = [
 
 const education = [
     { id: 'cs50x', award: 'CS50x: Introduction to Computer Science', org: 'Harvard University, Online', year: 'Completed 2022' },
-    { id: 'codelou', award: 'Web Development Program', org: 'Code Louisville', year: 'Graduated 2022' }
+    { id: 'codelou', award: 'Web Development Program', org: 'Code Louisville', year: 'Graduated 2022' },
+    // Neither degree was finished, so the year slot says what it was rather
+    // than a date, which would only invite an age read of coursework this old.
+    { id: 'uofl', award: 'Art Studio: graphic design and illustration', org: 'University of Louisville', year: 'Coursework' },
+    { id: 'purdue', award: 'Computer Engineering', org: 'Purdue University', year: 'Coursework' }
 ]
 
 const skills = [
