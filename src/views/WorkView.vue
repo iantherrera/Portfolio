@@ -12,10 +12,10 @@ const { work, projects, profile } = useContent()
             <span v-reveal class="eyebrow">Selected work</span>
             <h1 v-reveal="60" id="work-title" class="section-title">What I shipped at Virtual Peaker</h1>
             <p v-reveal="120" class="section-lead">
-                A SaaS platform serving several utilities, their customers and thousands of connected
-                devices. My team owned Relay, its customer engagement suite: device enrollment, incentive
+                A multi-tenant SaaS platform serving business customers, their end users and thousands
+                of connected devices. My team owned Relay, its customer engagement suite: device enrollment, incentive
                 processing and customer messaging. The code is proprietary, so what follows is the problem
-                and what changed — filter by the part of the stack you care about.
+                and what changed — filter for the kind of work you care about.
             </p>
 
             <div class="browser-wrap">

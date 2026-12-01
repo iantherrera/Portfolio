@@ -18,7 +18,7 @@ const featured = work.slice(0, 3)
             <h2 v-reveal="60" id="featured-title" class="section-title">What that looked like in practice</h2>
             <p v-reveal="120" class="section-lead">
                 All of it on one platform, where a slow page wastes a manager’s morning and a duplicate
-                payment costs a utility real money.
+                payment costs real money.
             </p>
 
             <ul class="preview">
@@ -38,7 +38,7 @@ const featured = work.slice(0, 3)
     <section class="section" aria-labelledby="experience-title">
         <div class="shell">
             <span v-reveal class="eyebrow">Experience</span>
-            <h2 v-reveal="60" id="experience-title" class="section-title">Intern to engineer in three years</h2>
+            <h2 v-reveal="60" id="experience-title" class="section-title">Intern to engineer in three and a half years</h2>
             <div class="split">
                 <ExperienceList :roles="experience" :education="education" />
             </div>

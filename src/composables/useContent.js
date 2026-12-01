@@ -3,19 +3,20 @@
 
 const profile = {
     name: 'Ian Herrera',
-    role: 'Software Engineer',
+    role: 'Full-Stack Software Engineer',
     headline: 'I build resilient web applications that stay correct under load.',
     summary:
-        'Three and a half years building a SaaS platform for utilities, their customers and thousands of ' +
-        'connected devices — intern to Software Engineer in that time. I’m at my best ' +
-        'resolving the unglamorous problems: the page that takes minutes to load, the payment that must ' +
-        'not run twice, the device that stops responding.',
+        'Three and a half years building a multi-tenant SaaS platform for business customers, their ' +
+        'end users and thousands of connected devices — intern to Software Engineer in that time. ' +
+        'I’m at my best resolving the unglamorous problems: the page that takes minutes to load, ' +
+        'the payment that must not run twice, the device that stops responding.',
     location: 'Jeffersonville, Indiana — Louisville metro',
     availability: 'Open to new roles',
     headshot: '/Portfolio/images/headshot.jpg',
     email: 'iantherrera@gmail.com',
     github: 'https://github.com/iantherrera',
-    linkedin: 'https://linkedin.com/in/iantherrera'
+    linkedin: 'https://linkedin.com/in/iantherrera',
+    resume: '/Portfolio/resume.pdf'
 }
 
 // Tags are capability axes rather than topic labels — the title already says
@@ -27,7 +28,7 @@ const work = [
         org: 'Virtual Peaker',
         tags: ['Performance', 'Back end'],
         problem:
-            'The data-heavy tables utility managers worked in every day took minutes to load.',
+            'The data-heavy tables program managers worked in every day took minutes to load.',
         approach:
             'Added pagination at the interface, then followed the cost down through the stack: the back-end ' +
             'APIs serving those tables, the business logic between, and the database queries underneath.',
@@ -40,7 +41,7 @@ const work = [
         org: 'Virtual Peaker',
         tags: ['Payments', 'Back end'],
         problem:
-            'Incentive processing moves real money to utility customers. A retry after a partial failure must ' +
+            'Incentive processing moves real money to end customers. A retry after a partial failure must ' +
             'not pay twice, and must not quietly pay nothing.',
         approach:
             'Made transaction processing idempotent and replayable, so a run can be repeated safely and ' +
@@ -71,7 +72,7 @@ const work = [
             'When an event starts, thousands of customers need to hear about it inside the same few ' +
             'minutes. At that scale the queue is the product.',
         approach:
-            'Built and supported every utility-to-customer message on the platform, with Twilio for delivery ' +
+            'Built and supported every customer-facing message on the platform, with Twilio for delivery ' +
             'and AWS SQS for queueing.',
         result: 'One messaging path behind every program on the platform.',
         stack: ['Twilio', 'AWS SQS', 'Node.js']
@@ -82,10 +83,10 @@ const work = [
         org: 'Virtual Peaker',
         tags: ['Front end'],
         problem:
-            'Utility managers could configure an incentive program more easily than they could tell whether ' +
+            'Managers could configure an incentive program more easily than they could tell whether ' +
             'it had worked.',
         approach:
-            'Overhauled the incentive program interfaces to widen what a utility could configure, and rebuilt ' +
+            'Overhauled the incentive program interfaces to widen what each tenant could configure, and rebuilt ' +
             'the reporting around them.',
         result: 'Participation, success and demand impact, visible to the managers running the programs.',
         stack: ['Vue', 'Node.js', 'MySQL']
@@ -101,12 +102,12 @@ const work = [
         approach:
             'Improved diagnostic logging across the platform, so the information needed to answer a ticket ' +
             'was in the log rather than in someone’s head.',
-        result: 'Shorter debugging, and faster resolution on support tickets.',
+        result: 'Shorter debugging and faster ticket resolution.',
         stack: ['Node.js', 'Observability']
     },
     {
         id: 'agentic-coding',
-        title: 'Shipping twice as fast',
+        title: 'Paying down the deferred work',
         org: 'Virtual Peaker',
         tags: ['Platform'],
         problem:
@@ -115,7 +116,7 @@ const work = [
         approach:
             'Brought agentic coding into the daily loop for exactly that work — writing tests, first-pass ' +
             'review, and refactoring older modules — rather than for greenfield code.',
-        result: 'Halved delivery times.',
+        result: 'Shorter delivery cycles, with tests and refactoring kept current rather than deferred.',
         stack: ['Claude', 'GitHub Copilot']
     }
 ]
@@ -131,7 +132,7 @@ const projects = [
             'A full-stack React application with accounts. Passwords are hashed with scrypt, each with its own ' +
             'salt and compared in constant time. Sessions live in httpOnly cookies backed by MongoDB, so a ' +
             'script on the page cannot read the credential and signing out invalidates it server-side. ' +
-            '94 tests run on every push: 66 server integration tests against a real mongod and 28 component tests.',
+            '108 tests run on every push: 66 server integration tests against a real mongod and 42 component tests.',
         stack: ['React 18', 'Vite', 'Express', 'MongoDB', 'Vitest', 'GitHub Actions'],
         image: '/Portfolio/images/projects/cinemafile.jpg',
         imageAlt:
@@ -163,9 +164,30 @@ const experience = [
         place: 'Louisville, KY — Remote',
         period: 'Jul 2026 – Nov 2026',
         points: [
-            'Contributed to architecture decisions and served as the team’s platform expert in cross-team work',
-            'Mentored junior engineers and performed the final code review before QA handoff',
-            'Halved delivery times with agentic coding, across test writing, code review and legacy refactoring'
+            {
+                label: 'Performance & Full-Stack Optimization',
+                text:
+                    'Cut page load times on data-heavy tables from minutes to seconds by adding ' +
+                    'pagination and tuning back-end REST APIs, business logic and MySQL queries.'
+            },
+            {
+                label: 'Reliability & Financial Integrity',
+                text:
+                    'Engineered idempotent, replayable incentive transaction processing to prevent ' +
+                    'duplicate payouts across retries.'
+            },
+            {
+                label: 'Architecture & Code Quality',
+                text:
+                    'Contributed to architectural decisions, acted as cross-team platform resource, ' +
+                    'and performed final code reviews before QA handoff on approved pull requests.'
+            },
+            {
+                label: 'Engineering Velocity',
+                text:
+                    'Significantly reduced delivery cycles on tests, refactoring and code reviews ' +
+                    'using AI coding tools (Claude, GitHub Copilot).'
+            }
         ]
     },
     {
@@ -175,10 +197,36 @@ const experience = [
         place: 'Louisville, KY — Remote',
         period: 'Jul 2023 – Jul 2026',
         points: [
-            'Delivered full-stack features across four web apps: utility platform, homeowner app, signup portal, admin tool',
-            'Engineered device integrations determining incentive eligibility, including Smartcar and Tesla vehicles',
-            'Owned incentive processing in Relay, the customer engagement suite, from per-utility configuration through distribution via Tango',
-            'Built and supported all utility-to-customer messaging on Twilio and AWS SQS'
+            {
+                label: 'Full-Stack Product Delivery',
+                text:
+                    'Shipped end-to-end features across four web apps in the Relay customer ' +
+                    'engagement suite.'
+            },
+            {
+                label: 'Third-Party & EV Integrations',
+                text:
+                    'Engineered BYOD device workflows, including Smartcar and Tesla EV APIs, for ' +
+                    'enrollment, eligibility validation and automated messaging.'
+            },
+            {
+                label: 'Payouts & Analytics',
+                text:
+                    'Built per-tenant incentive payout flows (gift cards, checks) with Tango ' +
+                    'integration, and overhauled program UIs and reporting for measuring program impact.'
+            },
+            {
+                label: 'Asynchronous Messaging',
+                text:
+                    'Built all customer-facing messaging on Twilio and AWS SQS, with automated ' +
+                    'enrollment and opt-out pipelines decoupled from core request paths.'
+            },
+            {
+                label: 'Observability & Debugging',
+                text:
+                    'Expanded structured diagnostic logging to speed root-cause debugging and ' +
+                    'support ticket resolution.'
+            }
         ]
     },
     {
@@ -187,7 +235,9 @@ const experience = [
         org: 'Virtual Peaker',
         place: 'Louisville, KY — Remote',
         period: 'Mar 2023 – Jul 2023',
-        points: ['Bug fixes and front-end refinements inside an Agile development workflow']
+        points: [
+            { text: 'Resolved bugs and delivered front-end UI refinements in an Agile workflow.' }
+        ]
     },
     {
         id: 'gp',
@@ -196,7 +246,11 @@ const experience = [
         place: 'Jeffersonville, IN',
         period: 'Mar 2022 – Mar 2023',
         points: [
-            'Resolved point-of-sale and payment processing issues for merchants, including driver updates and training'
+            {
+                text:
+                    'Resolved point-of-sale (POS) and payment processing issues for merchants, ' +
+                    'including driver updates, troubleshooting and customer training.'
+            }
         ]
     }
 ]
@@ -207,10 +261,10 @@ const education = [
 ]
 
 const skills = [
-    { id: 'languages', label: 'Languages & frameworks', items: ['JavaScript', 'Vue', 'Node.js', 'Express', 'HTML', 'CSS'] },
-    { id: 'data', label: 'Databases', items: ['MySQL', 'MongoDB'] },
+    { id: 'languages', label: 'Languages & frameworks', items: ['JavaScript', 'Vue', 'React', 'Node.js', 'Express', 'Vite', 'HTML', 'CSS'] },
+    { id: 'data', label: 'Databases', items: ['MySQL', 'MongoDB', 'Redis'] },
     { id: 'apis', label: 'APIs & integrations', items: ['REST APIs', 'AWS SQS', 'Twilio', 'Tango', 'Smartcar API', 'Tesla API'] },
-    { id: 'tools', label: 'Tools', items: ['Git', 'GitHub Actions', 'Mocha', 'Vitest', 'Claude', 'GitHub Copilot'] }
+    { id: 'tools', label: 'Tools', items: ['Git', 'GitHub Actions', 'Docker', 'Mocha', 'Vitest', 'Claude', 'GitHub Copilot'] }
 ]
 
 const about = [

@@ -6,7 +6,8 @@ const { profile } = useContent()
 const channels = [
     { id: 'email', label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
     { id: 'linkedin', label: 'LinkedIn', value: 'linkedin.com/in/iantherrera', href: profile.linkedin },
-    { id: 'github', label: 'GitHub', value: 'github.com/iantherrera', href: profile.github }
+    { id: 'github', label: 'GitHub', value: 'github.com/iantherrera', href: profile.github },
+    { id: 'resume', label: 'Résumé', value: 'resume.pdf', href: profile.resume }
 ]
 </script>
 
@@ -16,7 +17,7 @@ const channels = [
             <span v-reveal class="eyebrow">Connect</span>
             <h1 v-reveal="60" id="connect-title" class="section-title">Let’s talk</h1>
             <p v-reveal="120" class="section-lead">
-                I’m looking for my next software engineering role — full-stack, remote or in the Louisville
+                I’m looking for my next full-stack software engineering role — remote or in the Louisville
                 area. Email is the fastest way to reach me, and I answer everything.
             </p>
 
@@ -28,7 +29,7 @@ const channels = [
                         :rel="channel.id === 'email' ? null : 'noopener'">{{ channel.value }}<span
                             v-if="channel.id !== 'email'" class="sr-only"> (opens in a new tab)</span></a>
                 </li>
-                <li v-reveal="330" class="panel row">
+                <li v-reveal="440" class="panel row">
                     <span class="label">Based in</span>
                     <span class="plain">{{ profile.location }}</span>
                 </li>

@@ -25,6 +25,7 @@ useParallax(portrait, { strength: 0.14, maxShift: 56 })
 
                 <div class="actions rise-in" style="--rise-delay: 340ms">
                     <RouterLink :to="{ name: 'work' }" class="btn btn-primary">See the work</RouterLink>
+                    <a class="btn" :href="profile.resume" target="_blank" rel="noopener">Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a>
                     <a class="btn" :href="`mailto:${profile.email}`">Email me</a>
                     <a class="btn" :href="profile.github" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
                     <a class="btn" :href="profile.linkedin" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>

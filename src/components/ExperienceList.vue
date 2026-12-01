@@ -14,7 +14,10 @@ defineProps({
             </div>
             <p class="org">{{ role.org }} &middot; <span class="place">{{ role.place }}</span></p>
             <ul class="points">
-                <li v-for="point in role.points" :key="point">{{ point }}</li>
+                <li v-for="point in role.points" :key="point.text">
+                    <span v-if="point.label" class="point-label">{{ point.label }}:</span>
+                    {{ point.text }}
+                </li>
             </ul>
         </li>
     </ol>
@@ -92,6 +95,11 @@ defineProps({
     padding-left: 1.1rem;
     color: var(--text-dim);
     font-size: .95rem;
+}
+
+.point-label {
+    color: var(--text);
+    font-weight: 500;
 }
 
 .points li::before {
