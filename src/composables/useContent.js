@@ -275,10 +275,11 @@ const skills = [
 ]
 
 const about = [
-    'I came to engineering the long way round. I trained in Art Studio at the University of Louisville ' +
-    'with a focus in graphic design and illustration, then spent years in hospitality before turning to ' +
-    'code at the end of 2021. CS50x came first, then Code Louisville, then a support role at ' +
-    'Global Payments that got me inside the industry. The internship that followed turned into a career.',
+    'I came to engineering the long way round. I started in Computer Engineering at Purdue, switched to ' +
+    'Art Studio at the University of Louisville with a focus in graphic design and illustration, then ' +
+    'spent years in hospitality. I returned to code at the end of 2021: CS50x first, then Code ' +
+    'Louisville, then a support role at Global Payments that got me inside the industry. The ' +
+    'internship that followed turned into a career.',
 
     'That route left me with three things I still use in software development. A designer’s eye for how ' +
     'an interface reads, which decides whether a user takes in a screen or has to decode it. Years of ' +
