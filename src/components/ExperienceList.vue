@@ -33,10 +33,14 @@ defineProps({
 
 <style scoped>
 .timeline {
+    /* The list marker sits in this padding, between the rule and the text, so
+       the rail needs room for the dot, the number and a gap between them. One
+       value because the dot is placed against it. */
+    --rail: 2.6rem;
     display: grid;
     gap: 1.5rem;
     border-left: 1px solid var(--line);
-    padding-left: 1.4rem;
+    padding-left: var(--rail);
 }
 
 .entry {
@@ -47,7 +51,7 @@ defineProps({
 .entry::before {
     content: '';
     position: absolute;
-    left: calc(-1.4rem - 4.5px);
+    left: calc(-1 * var(--rail) - 4.5px);
     top: .55rem;
     width: 8px;
     height: 8px;
