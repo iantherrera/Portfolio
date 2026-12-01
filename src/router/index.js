@@ -1,4 +1,5 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { nextTick } from 'vue'
+import { createRouter, createWebHistory, START_LOCATION } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import { PAGE_META } from './pageMeta.js'
 
@@ -41,9 +42,41 @@ const router = createRouter({
     }
 })
 
-// A single-page app does not change the document title by itself
-router.afterEach((to) => {
+const RELOAD_MARKER = 'portfolio:chunk-reload'
+
+// sessionStorage throws in a private window with site data blocked, and the
+// recovery below must not depend on it being available.
+const readMarker = () => {
+    try {
+        return sessionStorage.getItem(RELOAD_MARKER)
+    } catch {
+        return null
+    }
+}
+
+const writeMarker = (value) => {
+    try {
+        if (value === null) sessionStorage.removeItem(RELOAD_MARKER)
+        else sessionStorage.setItem(RELOAD_MARKER, value)
+    } catch {
+        // Without it the reload simply is not retried; nothing else breaks.
+    }
+}
+
+router.afterEach((to, from) => {
+    // A single-page app does not change the document title by itself
     document.title = to.meta.title ?? PAGE_META.home.title
+
+    // Arriving proves the chunks resolved. A failed navigation never reaches
+    // afterEach, so clearing here cannot undo the guard mid-recovery.
+    writeMarker(null)
+
+    // A route change moves no focus on its own: it stays on the nav link, so a
+    // screen reader is never told the page changed and Tab resumes from the old
+    // page's position. main already carries tabindex="-1" for the skip link.
+    // preventScroll leaves the router's own scrollBehavior in charge.
+    if (from === START_LOCATION) return
+    nextTick(() => document.getElementById('main')?.focus({ preventScroll: true }))
 })
 
 // Views are imported lazily and their filenames carry a content hash, so a
@@ -58,10 +91,17 @@ router.afterEach((to) => {
 export const isRetiredChunkError = (error) =>
     /dynamically imported module|Importing a module script failed/i.test(error?.message ?? '')
 
+// One attempt per target. A second failure for the same path is not a stale
+// page but a deploy genuinely missing that chunk, and reloading again would
+// loop forever on a blank screen.
+export const shouldReloadForChunk = (error, fullPath, lastAttempt) =>
+    isRetiredChunkError(error) && lastAttempt !== fullPath
+
 router.onError((error, to) => {
-    if (isRetiredChunkError(error)) {
-        window.location.assign(to.fullPath)
-    }
+    if (!shouldReloadForChunk(error, to.fullPath, readMarker())) return
+
+    writeMarker(to.fullPath)
+    window.location.assign(to.fullPath)
 })
 
 export default router

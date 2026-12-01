@@ -385,3 +385,47 @@ button {
     font-size: .9rem;
     color: var(--text-faint);
 }
+
+/* Browsers drop background colours when printing but keep text colours, so the
+   screen palette would put near-white type on white paper. Re-point the tokens
+   instead of restyling each component. */
+@media print {
+    :root {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-2: #ffffff;
+        --line: #c4ccd4;
+        --line-strong: #8c959e;
+        --line-control: #8c959e;
+        --grid: transparent;
+        --text: #15202b;
+        --text-dim: #333c45;
+        --text-faint: #4d565f;
+        --accent: #0b4f6c;
+        --accent-ink: #ffffff;
+    }
+
+    /* Navigation, the skip link and the filter controls do nothing on paper */
+    .site-header,
+    .skip-link,
+    .browser .controls,
+    .count {
+        display: none !important;
+    }
+
+    .section::after {
+        display: none !important;
+    }
+
+    .panel,
+    .entry {
+        break-inside: avoid;
+    }
+
+    /* A printed link is only useful if its destination comes with it */
+    a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: .85em;
+        word-break: break-all;
+    }
+}
