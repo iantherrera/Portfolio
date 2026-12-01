@@ -27,7 +27,7 @@ const sample = [
 
 const mountBrowser = () => mount(WorkBrowser, { props: { work: sample } })
 
-const titles = (wrapper) => wrapper.findAll('.results h3').map((node) => node.text())
+const titles = (wrapper) => wrapper.findAll('.results .title').map((node) => node.text())
 
 describe('WorkBrowser', () => {
     it('renders every item before anything is filtered', () => {
@@ -111,5 +111,15 @@ describe('WorkBrowser', () => {
             delete globalThis.IntersectionObserver
             delete window.matchMedia
         }
+    })
+
+    // The work page puts these cards straight under its h1 with no section
+    // heading in between, so an h3 here skips a level for anyone navigating
+    // the page by heading.
+    it('titles the cards at a level below the page heading, not two', () => {
+        const wrapper = mountBrowser()
+
+        expect(wrapper.findAll('.results h2')).toHaveLength(2)
+        expect(wrapper.findAll('.results h3')).toHaveLength(0)
     })
 })

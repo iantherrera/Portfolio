@@ -27,7 +27,7 @@ Node 22 or newer.
 ```bash
 npm install
 npm run dev     # http://localhost:5173/Portfolio/
-npm test        # 62 component and composable tests
+npm test        # component and composable tests
 npm run build   # production build into dist/
 ```
 

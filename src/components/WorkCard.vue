@@ -8,7 +8,9 @@ defineProps({
     <article class="panel card">
         <header>
             <p class="org">{{ item.org }}</p>
-            <h3 class="title">{{ item.title }}</h3>
+            <!-- h2: these cards sit directly under the page's h1, with no
+                 section heading between, so h3 would skip a level -->
+            <h2 class="title">{{ item.title }}</h2>
         </header>
 
         <dl class="body">
