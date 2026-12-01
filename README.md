@@ -82,7 +82,9 @@ the phone had written into the headshot. `public/images/share-card.jpg` is the
 one generated asset: `tools/make-share-card.py` builds it from the same palette
 the stylesheet uses, at the 1200×630 that `summary_large_image` crops to, so a
 shared link stops cutting into a face. Rerun it when the headshot, the role or
-the headline changes.
+the headline changes — it needs Python with Pillow, and the faces it asks for
+are the ones Windows and Office install, so elsewhere it stops and names them
+rather than quietly substituting something that would not match the résumé.
 
 ## Tests
 
