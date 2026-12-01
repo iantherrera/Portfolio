@@ -103,7 +103,12 @@ Two details make a Vite SPA work under a repository subpath:
   directory per route, each carrying that page's own title and description from
   `src/router/pageMeta.js`. Those get a 200; the fallback covers everything else.
   `pageMeta.js` is the single source the router reads too, and a test fails if a
-  route is ever added without an entry.
+  route is ever added without an entry. The same pass sets each page's canonical
+  link — `/work` redirects to `/work/`, and the fallback answers at any path, so
+  without one there are several URLs for the same page — and writes
+  `sitemap.xml`. Nothing auto-discovers that file, since `robots.txt` counts only
+  at a domain root, which a project page does not own; it is there to be handed
+  to Search Console.
 
 ## History
 
