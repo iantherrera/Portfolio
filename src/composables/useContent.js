@@ -272,8 +272,8 @@ const skills = [
 
 const about = [
     'I came to engineering the long way round. I trained in Art Studio at the University of Louisville with ' +
-    'a focus in graphic design and illustration, then spent years in hospitality before turning back to my ' +
-    'original vocation at the end of 2021. CS50x came first, then Code Louisville, then a support role at ' +
+    'a focus in graphic design and illustration, then spent years in hospitality before turning to code ' +
+    'at the end of 2021. CS50x came first, then Code Louisville, then a support role at ' +
     'Global Payments that got me inside the industry. The internship that followed turned into a career.',
 
     'That route left me with two things I still use. One is a designer’s eye for how an interface reads, ' +
