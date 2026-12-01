@@ -35,16 +35,30 @@ NAME = 'Ian Herrera'
 ROLE = 'FULL-STACK SOFTWARE ENGINEER'
 HEADLINE = ('Resilient web applications', 'that stay correct under load')
 
-WINDOWS_FONTS = 'C:/Windows/Fonts/'
+FONT_DIRS = (
+    'C:/Windows/Fonts/',
+    '/System/Library/Fonts/Supplemental/',
+    '/Library/Fonts/',
+    '/usr/share/fonts/truetype/',
+)
 
 
 def font(candidates, size):
-    for name in candidates:
-        try:
-            return ImageFont.truetype(WINDOWS_FONTS + name, size)
-        except OSError:
-            continue
-    return ImageFont.load_default()
+    for directory in FONT_DIRS:
+        for name in candidates:
+            try:
+                return ImageFont.truetype(directory + name, size)
+            except OSError:
+                continue
+
+    # Pillow's default is a 10px bitmap face. Falling back to it would emit a
+    # card with unreadable type and no error at all, so stop and say why.
+    raise SystemExit(
+        'None of these fonts were found: %s.\n'
+        'Searched: %s\n'
+        'Install one, or edit the candidate list at the top of this script.'
+        % (', '.join(candidates), ', '.join(FONT_DIRS))
+    )
 
 
 card = Image.new('RGB', (W, H), BG)
