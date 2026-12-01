@@ -278,8 +278,8 @@ const about = [
 
     'That route left me with three things I still use in software development. A designer’s eye for how ' +
     'an interface reads, which decides whether a user takes in a screen or has to decode it. Years of ' +
-    'hearing what someone needs, not only what they asked for, which catches the requirement nobody wrote ' +
-    'down and the edge case nobody considered. And a year of explaining technical problems to people ' +
+    'anticipating what a guest wanted before they asked, which is the same reflex that catches a ' +
+    'requirement nobody wrote down. And a year of explaining technical problems to people ' +
     'under pressure, which turns out to be most of what code review and cross-team work are.',
 
     'I was born in the Philippines and raised in Kentucky, and I live just across the river from ' +
