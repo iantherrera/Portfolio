@@ -107,16 +107,17 @@ const work = [
     },
     {
         id: 'agentic-coding',
-        title: 'Paying down the deferred work',
+        title: 'Faster to the right solution',
         org: 'Virtual Peaker',
         tags: ['Platform'],
         problem:
-            'Test coverage, code review and legacy refactoring are the work that gets deferred first, and ' +
-            'deferring it is what makes a codebase slow to change.',
+            'Most of a feature’s elapsed time went to the work around the code — understanding the ' +
+            'problem, weighing the possible solutions, proving the chosen one with tests and getting it ' +
+            'through review — rather than to writing it.',
         approach:
-            'Brought agentic coding into the daily loop for exactly that work — writing tests, first-pass ' +
-            'review, and refactoring older modules — rather than for greenfield code.',
-        result: 'Shorter delivery cycles, with tests and refactoring kept current rather than deferred.',
+            'Brought agentic coding into that whole path: research, evaluating the candidate solutions, ' +
+            'implementing the soundest one, writing its tests, and every round of code review.',
+        result: 'Significantly shorter delivery cycles, with the same research and tests behind each change.',
         stack: ['Claude', 'GitHub Copilot']
     }
 ]
@@ -126,8 +127,8 @@ const projects = [
         id: 'cinemafile',
         name: 'cinemafile',
         tagline:
-            'Keep your own copy of the AFI top 100 — mark what you have seen, flag favorites, drop the ones ' +
-            'you never will.',
+            'Keep your own copy of the AFI top 100 — mark what you have seen, flag favorites, narrow the ' +
+            'list to either, and drop the ones you never will.',
         detail:
             'A full-stack React application with accounts. Passwords are hashed with scrypt, each with its own ' +
             'salt and compared in constant time. Sessions live in httpOnly cookies backed by MongoDB, so a ' +
@@ -136,8 +137,9 @@ const projects = [
         stack: ['React 18', 'Vite', 'Express', 'MongoDB', 'Vitest', 'GitHub Actions'],
         image: '/Portfolio/images/projects/cinemafile.jpg',
         imageAlt:
-            'cinemafile gallery view: a grid of film posters on a dark background, each card showing a rank ' +
-            'badge, title, year and Viewed and Favorite toggles',
+            'cinemafile gallery view: a Show row filtering by All, Viewed or Favorite, above a grid of film ' +
+            'posters on a near-black background, each card framed in gold with a rank plate, title, year ' +
+            'and Viewed and Favorite toggles',
         repo: 'https://github.com/iantherrera/cinemafile'
     },
     {
@@ -185,8 +187,9 @@ const experience = [
             {
                 label: 'Engineering Velocity',
                 text:
-                    'Significantly reduced delivery cycles on tests, refactoring and code reviews ' +
-                    'using AI coding tools (Claude, GitHub Copilot).'
+                    'Significantly reduced delivery cycles with AI coding tools (Claude, GitHub ' +
+                    'Copilot) across research, solution evaluation, implementation, test writing ' +
+                    'and code review.'
             }
         ]
     },
