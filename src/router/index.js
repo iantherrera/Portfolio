@@ -3,6 +3,32 @@ import { createRouter, createWebHistory, START_LOCATION } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import { PAGE_META } from './pageMeta.js'
 
+// The route <Transition mode="out-in"> keeps the outgoing view mounted for the
+// whole leave phase, so one tick after the route changes — which is when the
+// router asks for the scroll position — the document is still as tall as the
+// page being left. window.scrollTo clamps to that height, which quietly drops
+// a restored position: all of it when the old page was shorter than the
+// viewport, part of it when it was only somewhat shorter. So wait for the room
+// to exist. A position at the very top needs none.
+export const hasScrollRoom = (top) =>
+    top <= 0 || document.documentElement.scrollHeight - window.innerHeight >= top
+
+// Capped because the room may never appear: a window resized smaller since the
+// position was saved, or a page that is genuinely shorter than it was. Half a
+// second of frames, then restore what the document will take — a clamped
+// position beats hanging on a promise the router is still waiting for.
+const ROOM_FRAME_BUDGET = 30
+
+export const waitForScrollRoom = (top, frames = ROOM_FRAME_BUDGET) =>
+    new Promise((resolve) => {
+        const tick = (left) => {
+            if (hasScrollRoom(top) || left <= 0) resolve()
+            else requestAnimationFrame(() => tick(left - 1))
+        }
+
+        tick(frames)
+    })
+
 const routes = [
     { path: '/', name: 'home', component: HomeView, meta: { title: PAGE_META.home.title } },
     {
@@ -35,7 +61,7 @@ const router = createRouter({
         // popstate listener loses a race: vue-router registers its own listener
         // when this router is created, so it runs first and the flag is always
         // one navigation stale.
-        if (savedPosition) return savedPosition
+        if (savedPosition) return waitForScrollRoom(savedPosition.top).then(() => savedPosition)
 
         // A route change moves no focus on its own: it stays on the nav link, so
         // a screen reader is never told the page changed and Tab resumes from

@@ -66,7 +66,11 @@ full.
 
 **Routing** — `vue-router` in history mode, with lazily imported views and a
 route guard that keeps the document title in step, since a single-page app does
-not change it by itself.
+not change it by itself. Restoring the scroll position on Back waits for the
+document to be tall enough to hold it: the route `<Transition>` keeps the
+outgoing view mounted for its whole leave phase, so at the moment the router
+asks where to scroll the page is still the height of the one being left, and
+`scrollTo` clamps the position away against it.
 
 **Styling** — one token layer in `src/assets/base.css` (colour, type, spacing,
 shared `panel` / `chip` / `btn` primitives); everything else is scoped to its
