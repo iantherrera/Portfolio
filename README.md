@@ -106,7 +106,6 @@ Originally built in 2022 as the capstone project for the **Code Louisville**
 front-end web development program — hand-written HTML, CSS and vanilla
 JavaScript — and rebuilt in 2026 around the engineering career that followed.
 
-- `archive/capstone-2022` — the original capstone, untouched
-- `refresh` — the same capstone design with current content, still zero-build
+The original capstone is preserved, untouched, on `archive/capstone-2022`.
 
 The original [project notes and wireframes](https://drive.google.com/file/d/1ZWJ9nSAYxI09EU6xMQwX4jmH5hyXAI-z/view?usp=sharing).
