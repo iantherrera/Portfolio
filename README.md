@@ -16,7 +16,7 @@ reactively, and a design gallery with a lightbox.
 | Route | Contents |
 | --- | --- |
 | `/` | Intro, featured work, experience, stack, about |
-| `/work` | Six case studies with filtering, plus personal projects |
+| `/work` | Seven case studies with filtering, plus personal projects |
 | `/design` | Graphic design and illustration gallery |
 | `/connect` | Email, LinkedIn, GitHub |
 
@@ -27,7 +27,7 @@ Node 22 or newer.
 ```bash
 npm install
 npm run dev     # http://localhost:5173/Portfolio/
-npm test        # 52 component and composable tests
+npm test        # 58 component and composable tests
 npm run build   # production build into dist/
 ```
 
@@ -78,13 +78,14 @@ component. No CSS framework.
 npm test
 ```
 
-Vitest and Testing Library's Vue bindings against jsdom, covering the filter
-composable, the work browser's interaction and staggering, the gallery's focus
-handling, the lightbox's focus trap and scroll lock, the reveal directive, the
-parallax composable, and the header's menu behaviour. Several are regression
-guards for faults that only showed up against a running browser, and they name
-the fault in a comment so the next person knows what they are protecting. They
-run on every push and pull request.
+Vitest and @vue/test-utils against jsdom, covering the filter composable, the
+work browser's interaction and staggering, the gallery's focus handling, the
+lightbox's focus trap and scroll lock, the reveal directive, the parallax
+composable, the header's menu behaviour, and the new-tab announcement on
+external links. Several are regression guards for faults that only showed up
+against a running browser, and they name the fault in a comment so the next
+person knows what they are protecting. They run on every push and pull
+request.
 
 ## Deployment
 
