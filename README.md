@@ -27,7 +27,7 @@ Node 22 or newer.
 ```bash
 npm install
 npm run dev     # http://localhost:5173/Portfolio/
-npm test        # 58 component and composable tests
+npm test        # 62 component and composable tests
 npm run build   # production build into dist/
 ```
 
@@ -81,8 +81,8 @@ npm test
 Vitest and @vue/test-utils against jsdom, covering the filter composable, the
 work browser's interaction and staggering, the gallery's focus handling, the
 lightbox's focus trap and scroll lock, the reveal directive, the parallax
-composable, the header's menu behaviour, and the new-tab announcement on
-external links. Several are regression guards for faults that only showed up
+composable, the header's menu behaviour, the new-tab announcement on external
+links, and the per-route page metadata the build depends on. Several are regression guards for faults that only showed up
 against a running browser, and they name the fault in a comment so the next
 person knows what they are protecting. They run on every push and pull
 request.
@@ -96,10 +96,14 @@ repository's **Settings → Pages → Source** must be set to **GitHub Actions**
 Two details make a Vite SPA work under a repository subpath:
 
 - `base: '/Portfolio/'` in `vite.config.js`, so built asset URLs resolve.
-- GitHub Pages has no SPA rewrite, so the build writes `dist/404.html` as a copy
-  of `index.html`. A direct link to `/Portfolio/work` is served that file with
-  its URL intact and the router resolves the route — at the cost of an HTTP 404
-  status on that first response.
+- GitHub Pages has no SPA rewrite. The build writes `dist/404.html` as a copy of
+  `index.html`, which lets the router resolve any deep link — but that file is
+  served with a 404 status, which keeps the routes out of search results and
+  breaks link previews. So the build also writes a real `index.html` into a
+  directory per route, each carrying that page's own title and description from
+  `src/router/pageMeta.js`. Those get a 200; the fallback covers everything else.
+  `pageMeta.js` is the single source the router reads too, and a test fails if a
+  route is ever added without an entry.
 
 ## History
 
