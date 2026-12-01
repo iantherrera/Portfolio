@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Personal portfolio site of Ian Herrera, built with Vue 3 and Vite",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
