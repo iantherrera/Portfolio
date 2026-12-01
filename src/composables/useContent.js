@@ -200,7 +200,7 @@ const experience = [
             {
                 label: 'Full-Stack Product Delivery',
                 text:
-                    'Shipped end-to-end features across four web apps in the Relay customer ' +
+                    'Shipped features across the platform’s four web apps and its Relay customer ' +
                     'engagement suite.'
             },
             {
