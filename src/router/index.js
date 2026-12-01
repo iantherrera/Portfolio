@@ -30,7 +30,21 @@ const router = createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
     routes,
     scrollBehavior(to, from, savedPosition) {
+        // Focus is settled here rather than in afterEach because savedPosition
+        // is the only dependable signal for back and forward. Reading it from a
+        // popstate listener loses a race: vue-router registers its own listener
+        // when this router is created, so it runs first and the flag is always
+        // one navigation stale.
         if (savedPosition) return savedPosition
+
+        // A route change moves no focus on its own: it stays on the nav link, so
+        // a screen reader is never told the page changed and Tab resumes from
+        // the previous page's position. main already carries tabindex="-1" for
+        // the skip link, and preventScroll leaves the scrolling to the return
+        // value below. Not on the first render, where nothing has navigated.
+        if (from !== START_LOCATION) {
+            nextTick(() => document.getElementById('main')?.focus({ preventScroll: true }))
+        }
 
         // CSS scroll-behavior does not govern a scroll the router performs
         if (to.hash) {
@@ -63,20 +77,13 @@ const writeMarker = (value) => {
     }
 }
 
-router.afterEach((to, from) => {
+router.afterEach((to) => {
     // A single-page app does not change the document title by itself
     document.title = to.meta.title ?? PAGE_META.home.title
 
     // Arriving proves the chunks resolved. A failed navigation never reaches
     // afterEach, so clearing here cannot undo the guard mid-recovery.
     writeMarker(null)
-
-    // A route change moves no focus on its own: it stays on the nav link, so a
-    // screen reader is never told the page changed and Tab resumes from the old
-    // page's position. main already carries tabindex="-1" for the skip link.
-    // preventScroll leaves the router's own scrollBehavior in charge.
-    if (from === START_LOCATION) return
-    nextTick(() => document.getElementById('main')?.focus({ preventScroll: true }))
 })
 
 // Views are imported lazily and their filenames carry a content hash, so a
