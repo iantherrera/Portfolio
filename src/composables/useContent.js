@@ -276,10 +276,11 @@ const about = [
     'code at the end of 2021. CS50x came first, then Code Louisville, then a support role at ' +
     'Global Payments that got me inside the industry. The internship that followed turned into a career.',
 
-    'That route left me with two things I still use in software development. One is a designer’s eye for ' +
-    'how an interface reads, which decides whether a user takes in a screen or has to decode it. The other ' +
-    'is a year of explaining technical problems to people under pressure, which turns out to be most of ' +
-    'what code review and cross-team work are.',
+    'That route left me with three things I still use in software development. A designer’s eye for how ' +
+    'an interface reads, which decides whether a user takes in a screen or has to decode it. Years of ' +
+    'hearing what someone needs, not only what they asked for, which catches the requirement nobody wrote ' +
+    'down and the edge case nobody considered. And a year of explaining technical problems to people ' +
+    'under pressure, which turns out to be most of what code review and cross-team work are.',
 
     'I was born in the Philippines and raised in Kentucky, and I live just across the river from ' +
     'Louisville, in southern Indiana. My family and I share a love of the outdoors, and we have an ongoing ' +
