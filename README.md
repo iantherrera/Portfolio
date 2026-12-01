@@ -76,6 +76,14 @@ asks where to scroll the page is still the height of the one being left, and
 shared `panel` / `chip` / `btn` primitives); everything else is scoped to its
 component. No CSS framework.
 
+**Images** — the published JPEGs are saved at quality 84, the portrait at 88,
+progressive and stripped of metadata; re-encoding also took the GPS coordinates
+the phone had written into the headshot. `public/images/share-card.jpg` is the
+one generated asset: `tools/make-share-card.py` builds it from the same palette
+the stylesheet uses, at the 1200×630 that `summary_large_image` crops to, so a
+shared link stops cutting into a face. Rerun it when the headshot, the role or
+the headline changes.
+
 ## Tests
 
 ```bash

@@ -56,11 +56,6 @@ const router = createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
     routes,
     scrollBehavior(to, from, savedPosition) {
-        // Focus is settled here rather than in afterEach because savedPosition
-        // is the only dependable signal for back and forward. Reading it from a
-        // popstate listener loses a race: vue-router registers its own listener
-        // when this router is created, so it runs first and the flag is always
-        // one navigation stale.
         if (savedPosition) return waitForScrollRoom(savedPosition.top).then(() => savedPosition)
 
         // A route change moves no focus on its own: it stays on the nav link, so
@@ -68,6 +63,14 @@ const router = createRouter({
         // the previous page's position. main already carries tabindex="-1" for
         // the skip link, and preventScroll leaves the scrolling to the return
         // value below. Not on the first render, where nothing has navigated.
+        //
+        // This lives here rather than in afterEach because savedPosition is the
+        // only dependable signal for back and forward, and the branch above has
+        // already taken those: returning to a position means returning the
+        // reader to where they were, which sending focus to the top would undo.
+        // A popstate listener cannot stand in — vue-router registers its own
+        // when this router is created, so it runs first and the flag read here
+        // would always be one navigation stale.
         if (from !== START_LOCATION) {
             nextTick(() => document.getElementById('main')?.focus({ preventScroll: true }))
         }
