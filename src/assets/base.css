@@ -348,3 +348,40 @@ button {
         transition-delay: 0ms !important;
     }
 }
+
+/* Only ever rendered inside <noscript>, where none of the app's layout exists */
+.noscript {
+    width: 100%;
+    max-width: 58ch;
+    margin-inline: auto;
+    padding: clamp(2rem, 8vw, 4rem) var(--gutter);
+    color: var(--text-dim);
+}
+
+.noscript h1 {
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    color: var(--text);
+}
+
+.noscript-role {
+    margin: .4rem 0 1.4rem;
+    font-family: var(--font-mono);
+    font-size: .8rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+}
+
+.noscript ul {
+    display: grid;
+    gap: .5rem;
+    margin: 1.6rem 0;
+    list-style: none;
+}
+
+.noscript-note {
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+    font-size: .9rem;
+    color: var(--text-faint);
+}

@@ -46,4 +46,22 @@ router.afterEach((to) => {
     document.title = to.meta.title ?? PAGE_META.home.title
 })
 
+// Views are imported lazily and their filenames carry a content hash, so a
+// deploy retires the chunks the currently loaded page knows about. A visitor
+// holding that page — index.html is cached for ten minutes — asks for a chunk
+// that is gone, and Pages answers with 404.html, which is HTML and will not
+// parse as a module. Navigation would otherwise abort with a blank view, so
+// reload at the target instead: that fetches the new index.html and its
+// current chunks.
+// Each engine words this differently, which is the fragile part, so it is
+// exported and pinned by a test rather than left to be discovered in the wild.
+export const isRetiredChunkError = (error) =>
+    /dynamically imported module|Importing a module script failed/i.test(error?.message ?? '')
+
+router.onError((error, to) => {
+    if (isRetiredChunkError(error)) {
+        window.location.assign(to.fullPath)
+    }
+})
+
 export default router
