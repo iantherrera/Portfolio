@@ -277,13 +277,13 @@ const about = [
     'Global Payments that got me inside the industry. The internship that followed turned into a career.',
 
     'That route left me with two things I still use. One is a designer’s eye for how an interface reads, ' +
-    'which matters more in an internal admin tool than anywhere else. The other is a year of explaining ' +
+    'which decides whether a user takes in a screen or has to decode it. The other is a year of explaining ' +
     'technical problems to people under pressure, which turns out to be most of what code review and ' +
     'cross-team work are.',
 
-    'I was born in the Philippines and raised in Kentucky. My partner and I are raising our two' +
-    'children, just across the river from Louisville. We have an ongoing family project to ' +
-    'visit every waterfall in the state, and we’re nowhere near finished.'
+    'I was born in the Philippines and raised in Kentucky, and I live just across the river from ' +
+    'Louisville, in southern Indiana. My family and I have an ongoing project to visit every waterfall ' +
+    'in Kentucky and Indiana, and we’re nowhere near finished.'
 ]
 
 const gallery = [
