@@ -3,6 +3,3 @@ dist/
 .DS_Store
 *.local
 .vite/
-
-# Local study notes, kept out of the project on purpose
-INTERVIEW-NOTES.md
