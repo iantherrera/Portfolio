@@ -102,7 +102,10 @@ const writeMarker = (value) => {
         if (value === null) sessionStorage.removeItem(RELOAD_MARKER)
         else sessionStorage.setItem(RELOAD_MARKER, value)
     } catch {
-        // Without it the reload simply is not retried; nothing else breaks.
+        // The one-attempt guard goes with it: a target that keeps failing
+        // reloads on every attempt rather than once. That takes a deploy
+        // genuinely missing the chunk, which is already broken, and
+        // swallowing the throw keeps the ordinary recovery working.
     }
 }
 
