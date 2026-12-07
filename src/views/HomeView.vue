@@ -10,58 +10,62 @@ const featured = work.slice(0, 3)
 </script>
 
 <template>
-    <HeroPanel />
+    <!-- One root element, because <Transition> cannot animate a fragment:
+         with several roots the route fade was silently skipped. -->
+    <div class="view">
+        <HeroPanel />
 
-    <section class="section" aria-labelledby="featured-title">
-        <div class="shell">
-            <h2 v-reveal id="featured-title" class="section-title">Select Work</h2>
-            <p v-reveal="60" class="section-lead">
-                The code written at my previous job is proprietary and confidential, but I can share how
-                I approached select problems. Here are examples of real-world problems I solved, and the
-                technical approach I took to each solution.
-            </p>
+        <section class="section" aria-labelledby="featured-title">
+            <div class="shell">
+                <h2 v-reveal id="featured-title" class="section-title">Select Work</h2>
+                <p v-reveal="60" class="section-lead">
+                    The code written at my previous job is proprietary and confidential, but I can share how
+                    I approached select problems. Here are examples of real-world problems I solved, and the
+                    technical approach I took to each solution.
+                </p>
 
-            <ul class="preview">
-                <li v-for="(item, index) in featured" :key="item.id" v-reveal="index * 110" class="panel card">
-                    <h3>
-                        <RouterLink class="card-link" :to="{ name: 'work', hash: `#${item.id}` }">{{ item.title }}</RouterLink>
-                    </h3>
-                    <p>{{ item.result }}</p>
-                    <ul class="chip-row">
-                        <li v-for="tech in item.stack.slice(0, 3)" :key="tech" class="chip">{{ tech }}</li>
-                    </ul>
-                </li>
-            </ul>
+                <ul class="preview">
+                    <li v-for="(item, index) in featured" :key="item.id" v-reveal="index * 110" class="panel card">
+                        <h3>
+                            <RouterLink class="card-link" :to="{ name: 'work', hash: `#${item.id}` }">{{ item.title }}</RouterLink>
+                        </h3>
+                        <p>{{ item.result }}</p>
+                        <ul class="chip-row">
+                            <li v-for="tech in item.stack.slice(0, 3)" :key="tech" class="chip">{{ tech }}</li>
+                        </ul>
+                    </li>
+                </ul>
 
-            <RouterLink v-reveal="120" :to="{ name: 'work' }" class="btn">View More</RouterLink>
-        </div>
-    </section>
-
-    <section class="section" aria-labelledby="experience-title">
-        <div class="shell">
-            <h2 v-reveal id="experience-title" class="section-title">Experience</h2>
-            <div class="split">
-                <ExperienceList :roles="experience" :education="education" />
+                <RouterLink v-reveal="120" :to="{ name: 'work' }" class="btn">View More</RouterLink>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="section" aria-labelledby="skills-title">
-        <div class="shell">
-            <h2 v-reveal id="skills-title" class="section-title">The stack I reach for</h2>
-            <SkillGroups :groups="skills" />
-        </div>
-    </section>
-
-    <section class="section" aria-labelledby="about-title">
-        <div class="shell">
-            <h2 v-reveal id="about-title" class="section-title">How I got here</h2>
-            <div class="prose">
-                <p v-for="(paragraph, index) in about" :key="index" v-reveal="index * 100">{{ paragraph }}</p>
+        <section class="section" aria-labelledby="experience-title">
+            <div class="shell">
+                <h2 v-reveal id="experience-title" class="section-title">Experience</h2>
+                <div class="split">
+                    <ExperienceList :roles="experience" :education="education" />
+                </div>
             </div>
-            <RouterLink v-reveal="80" :to="{ name: 'design' }" class="btn">See the design work</RouterLink>
-        </div>
-    </section>
+        </section>
+
+        <section class="section" aria-labelledby="skills-title">
+            <div class="shell">
+                <h2 v-reveal id="skills-title" class="section-title">The stack I reach for</h2>
+                <SkillGroups :groups="skills" />
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="about-title">
+            <div class="shell">
+                <h2 v-reveal id="about-title" class="section-title">How I got here</h2>
+                <div class="prose">
+                    <p v-for="(paragraph, index) in about" :key="index" v-reveal="index * 100">{{ paragraph }}</p>
+                </div>
+                <RouterLink v-reveal="80" :to="{ name: 'design' }" class="btn">See the design work</RouterLink>
+            </div>
+        </section>
+    </div>
 </template>
 
 <style scoped>

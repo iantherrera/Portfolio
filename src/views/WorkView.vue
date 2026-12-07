@@ -7,37 +7,41 @@ const { work, projects, profile } = useContent()
 </script>
 
 <template>
-    <section class="section" aria-labelledby="work-title">
-        <div class="shell">
-            <h1 v-reveal id="work-title" class="section-title">What I shipped at Virtual Peaker</h1>
-            <p v-reveal="120" class="section-lead">
-                A multi-tenant SaaS platform serving business customers, their end users and thousands
-                of connected devices. My team owned Relay, its customer engagement suite: device enrollment, incentive
-                processing and customer messaging. The code is proprietary, so what follows is the problem
-                and what changed — filter for the kind of work you care about.
-            </p>
+    <!-- One root element, because <Transition> cannot animate a fragment:
+         with several roots the route fade was silently skipped. -->
+    <div class="view">
+        <section class="section" aria-labelledby="work-title">
+            <div class="shell">
+                <h1 v-reveal id="work-title" class="section-title">What I shipped at Virtual Peaker</h1>
+                <p v-reveal="120" class="section-lead">
+                    A multi-tenant SaaS platform serving business customers, their end users and thousands
+                    of connected devices. My team owned Relay, its customer engagement suite: device enrollment, incentive
+                    processing and customer messaging. The code is proprietary, so what follows is the problem
+                    and what changed — filter for the kind of work you care about.
+                </p>
 
-            <div class="browser-wrap">
-                <WorkBrowser :work="work" />
+                <div class="browser-wrap">
+                    <WorkBrowser :work="work" />
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="section" aria-labelledby="projects-title">
-        <div class="shell">
-            <h2 v-reveal id="projects-title" class="section-title">Personal projects</h2>
-            <p v-reveal="120" class="section-lead">
-                Everything above sits in a private repository. These two do not — both are public on
-                <a :href="profile.github" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>, tests and all.
-            </p>
+        <section class="section" aria-labelledby="projects-title">
+            <div class="shell">
+                <h2 v-reveal id="projects-title" class="section-title">Personal projects</h2>
+                <p v-reveal="120" class="section-lead">
+                    Everything above sits in a private repository. These two do not — both are public on
+                    <a :href="profile.github" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>, tests and all.
+                </p>
 
-            <ul class="projects">
-                <li v-for="(project, index) in projects" :key="project.id" v-reveal="index * 130">
-                    <ProjectCard :project="project" />
-                </li>
-            </ul>
-        </div>
-    </section>
+                <ul class="projects">
+                    <li v-for="(project, index) in projects" :key="project.id" v-reveal="index * 130">
+                        <ProjectCard :project="project" />
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </div>
 </template>
 
 <style scoped>
