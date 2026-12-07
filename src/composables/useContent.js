@@ -4,12 +4,14 @@
 const profile = {
     name: 'Ian Herrera',
     role: 'Full-Stack Software Engineer',
-    headline: 'I build resilient web applications that stay correct under load.',
+    headline: 'I build resilient, scalable web applications.',
     summary:
-        'Three and a half years building a multi-tenant SaaS platform for business customers, their ' +
-        'end users and thousands of connected devices — intern to Software Engineer in that time. ' +
-        'I’m at my best resolving the unglamorous problems: the page that takes minutes to load, ' +
-        'the payment that must not run twice, the device that stops responding.',
+        'In my last role, I served as a full-stack developer working on a multi-tenant SaaS platform ' +
+        'for business customers, their end users and thousands of connected devices. I worked my way ' +
+        'up from entry-level to become a valuable asset to the team, building technical expertise and ' +
+        'agentic development skills along the way. The soft skills and design eye I developed in ' +
+        'previous careers complement my engineering skills to make me a well-rounded, capable member ' +
+        'of any team.',
     location: 'Jeffersonville, Indiana — Louisville metro',
     availability: 'Open to new roles',
     headshot: '/Portfolio/images/headshot.jpg',

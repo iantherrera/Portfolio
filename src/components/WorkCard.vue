@@ -5,7 +5,7 @@ defineProps({
 </script>
 
 <template>
-    <article class="panel card">
+    <article :id="item.id" class="panel card" tabindex="-1">
         <header>
             <p class="org">{{ item.org }}</p>
             <!-- h2: these cards sit directly under the page's h1, with no
@@ -40,6 +40,10 @@ defineProps({
     flex-direction: column;
     gap: 1.1rem;
     padding: 1.4rem;
+}
+
+.card:focus {
+    outline: none;
 }
 
 .org {

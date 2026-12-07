@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { hasScrollRoom, waitForScrollRoom } from '../router/index.js'
+import { hasScrollRoom, waitForElement, waitForScrollRoom } from '../router/index.js'
 
 // The route <Transition mode="out-in"> holds the outgoing view in the DOM for
 // the whole leave phase, so the document is still the height of the page being
@@ -114,5 +114,60 @@ describe('waiting for the room to appear', () => {
         flushFrames(2)
 
         await expect(waiting).resolves.toBeUndefined()
+    })
+})
+
+// The home page links each preview card to #<id> on the work page. The target
+// lives in the view being navigated to, which out-in has not mounted yet, so
+// returning { el } straight away finds nothing and the router scrolls nowhere.
+describe('waiting for an anchor target', () => {
+    afterEach(() => { document.body.innerHTML = '' })
+
+    const addCard = (id) => {
+        const el = document.createElement('article')
+        el.id = id
+        document.body.appendChild(el)
+        return el
+    }
+
+    it('resolves at once with a target that is already mounted', async () => {
+        const card = addCard('performance')
+
+        await expect(waitForElement('#performance')).resolves.toBe(card)
+        expect(rafQueue).toHaveLength(0)
+    })
+
+    it('waits for the incoming view to mount, then hands back the target', async () => {
+        let resolved = null
+        const waiting = waitForElement('#performance').then((el) => { resolved = el })
+
+        flushFrames(3)
+        await Promise.resolve()
+        expect(resolved).toBe(null)
+
+        const card = addCard('performance')
+        flushFrames()
+
+        await waiting
+        expect(resolved).toBe(card)
+    })
+
+    // Better a scroll that does not happen than a promise the router waits on
+    it('gives up after the frame budget, with nothing to focus', async () => {
+        const waiting = waitForElement('#never-mounted', 3)
+
+        flushFrames(4)
+
+        await expect(waiting).resolves.toBe(null)
+    })
+
+    // querySelector throws on a malformed selector, inside a promise nobody
+    // catches; an id that cannot be queried is a content bug, not a crash
+    it('treats an unqueryable hash as simply absent', async () => {
+        const waiting = waitForElement('#2-leading-digit', 2)
+
+        flushFrames(3)
+
+        await expect(waiting).resolves.toBe(null)
     })
 })

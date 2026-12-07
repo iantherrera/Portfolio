@@ -9,8 +9,7 @@ const { work, projects, profile } = useContent()
 <template>
     <section class="section" aria-labelledby="work-title">
         <div class="shell">
-            <span v-reveal class="eyebrow">Selected work</span>
-            <h1 v-reveal="60" id="work-title" class="section-title">What I shipped at Virtual Peaker</h1>
+            <h1 v-reveal id="work-title" class="section-title">What I shipped at Virtual Peaker</h1>
             <p v-reveal="120" class="section-lead">
                 A multi-tenant SaaS platform serving business customers, their end users and thousands
                 of connected devices. My team owned Relay, its customer engagement suite: device enrollment, incentive
@@ -26,8 +25,7 @@ const { work, projects, profile } = useContent()
 
     <section class="section" aria-labelledby="projects-title">
         <div class="shell">
-            <span v-reveal class="eyebrow">Personal projects</span>
-            <h2 v-reveal="60" id="projects-title" class="section-title">Code you can actually read</h2>
+            <h2 v-reveal id="projects-title" class="section-title">Personal projects</h2>
             <p v-reveal="120" class="section-lead">
                 Everything above sits in a private repository. These two do not — both are public on
                 <a :href="profile.github" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>, tests and all.

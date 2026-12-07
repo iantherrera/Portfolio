@@ -14,8 +14,7 @@ const channels = [
 <template>
     <section class="section" aria-labelledby="connect-title">
         <div class="shell">
-            <span v-reveal class="eyebrow">Connect</span>
-            <h1 v-reveal="60" id="connect-title" class="section-title">Let’s talk</h1>
+            <h1 v-reveal id="connect-title" class="section-title">Let’s talk</h1>
             <p v-reveal="120" class="section-lead">
                 I’m looking for my next full-stack software engineering role — remote or in the Louisville
                 area. Email is the fastest way to reach me, and I answer everything.

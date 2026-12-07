@@ -29,6 +29,48 @@ export const waitForScrollRoom = (top, frames = ROOM_FRAME_BUDGET) =>
         tick(frames)
     })
 
+// to.hash points into the view being navigated TO, which out-in has not
+// mounted yet — the same wait as the height above, for the same reason.
+const findTarget = (hash) => {
+    try {
+        return document.querySelector(hash)
+    } catch {
+        // An id that is not a valid selector is a content bug, not a user path
+        return null
+    }
+}
+
+// Clearance for the sticky header. scroll-margin-top cannot provide it: that
+// governs scrollIntoView and the browser's own fragment jump, not the
+// window.scrollTo the router performs.
+export const HEADER_CLEARANCE = 88
+
+// Laid-out position, which is deliberately not getBoundingClientRect: the cards
+// arrive under a TransitionGroup whose enter state is translateY(20px)
+// scale(.985), and a rect measured mid-transition aims the scroll 23px low.
+// offsetTop does not see transforms.
+export const documentTop = (el) => {
+    let node = el
+    let top = 0
+
+    while (node) {
+        top += node.offsetTop
+        node = node.offsetParent
+    }
+
+    return top
+}
+
+export const waitForElement = (hash, frames = ROOM_FRAME_BUDGET) =>
+    new Promise((resolve) => {
+        const tick = (left) => {
+            if (findTarget(hash) || left <= 0) resolve(findTarget(hash))
+            else requestAnimationFrame(() => tick(left - 1))
+        }
+
+        tick(frames)
+    })
+
 const routes = [
     { path: '/', name: 'home', component: HomeView, meta: { title: PAGE_META.home.title } },
     {
@@ -58,6 +100,25 @@ const router = createRouter({
     scrollBehavior(to, from, savedPosition) {
         if (savedPosition) return waitForScrollRoom(savedPosition.top).then(() => savedPosition)
 
+        // An anchor link owns both the scroll and the focus: sending focus to
+        // the top instead would strand a keyboard user above the card the link
+        // promised to take them to.
+        if (to.hash) {
+            // CSS scroll-behavior does not govern a scroll the router performs
+            const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+            return waitForElement(to.hash).then((target) => {
+                if (!target) return { top: 0 }
+
+                target.focus({ preventScroll: true })
+
+                return {
+                    top: Math.max(0, documentTop(target) - HEADER_CLEARANCE),
+                    behavior: smooth ? 'smooth' : 'auto'
+                }
+            })
+        }
+
         // A route change moves no focus on its own: it stays on the nav link, so
         // a screen reader is never told the page changed and Tab resumes from
         // the previous page's position. main already carries tabindex="-1" for
@@ -73,12 +134,6 @@ const router = createRouter({
         // would always be one navigation stale.
         if (from !== START_LOCATION) {
             nextTick(() => document.getElementById('main')?.focus({ preventScroll: true }))
-        }
-
-        // CSS scroll-behavior does not govern a scroll the router performs
-        if (to.hash) {
-            const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-            return { el: to.hash, behavior: smooth ? 'smooth' : 'auto' }
         }
 
         return { top: 0 }

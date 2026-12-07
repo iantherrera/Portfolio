@@ -14,16 +14,18 @@ const featured = work.slice(0, 3)
 
     <section class="section" aria-labelledby="featured-title">
         <div class="shell">
-            <span v-reveal class="eyebrow">A sample</span>
-            <h2 v-reveal="60" id="featured-title" class="section-title">What that looked like in practice</h2>
-            <p v-reveal="120" class="section-lead">
-                All of it on one platform, where a slow page wastes a manager’s morning and a duplicate
-                payment costs real money.
+            <h2 v-reveal id="featured-title" class="section-title">Select Work</h2>
+            <p v-reveal="60" class="section-lead">
+                The code written at my previous job is proprietary and confidential, but I can share how
+                I approached select problems. Here are examples of real-world problems I solved, and the
+                technical approach I took to each solution.
             </p>
 
             <ul class="preview">
                 <li v-for="(item, index) in featured" :key="item.id" v-reveal="index * 110" class="panel card">
-                    <h3>{{ item.title }}</h3>
+                    <h3>
+                        <RouterLink class="card-link" :to="{ name: 'work', hash: `#${item.id}` }">{{ item.title }}</RouterLink>
+                    </h3>
                     <p>{{ item.result }}</p>
                     <ul class="chip-row">
                         <li v-for="tech in item.stack.slice(0, 3)" :key="tech" class="chip">{{ tech }}</li>
@@ -31,14 +33,13 @@ const featured = work.slice(0, 3)
                 </li>
             </ul>
 
-            <RouterLink v-reveal="120" :to="{ name: 'work' }" class="btn">All {{ work.length }}, in detail</RouterLink>
+            <RouterLink v-reveal="120" :to="{ name: 'work' }" class="btn">View More</RouterLink>
         </div>
     </section>
 
     <section class="section" aria-labelledby="experience-title">
         <div class="shell">
-            <span v-reveal class="eyebrow">Experience</span>
-            <h2 v-reveal="60" id="experience-title" class="section-title">Intern to engineer in three and a half years</h2>
+            <h2 v-reveal id="experience-title" class="section-title">Experience</h2>
             <div class="split">
                 <ExperienceList :roles="experience" :education="education" />
             </div>
@@ -47,16 +48,14 @@ const featured = work.slice(0, 3)
 
     <section class="section" aria-labelledby="skills-title">
         <div class="shell">
-            <span v-reveal class="eyebrow">Stack</span>
-            <h2 v-reveal="60" id="skills-title" class="section-title">What I reach for</h2>
+            <h2 v-reveal id="skills-title" class="section-title">The stack I reach for</h2>
             <SkillGroups :groups="skills" />
         </div>
     </section>
 
     <section class="section" aria-labelledby="about-title">
         <div class="shell">
-            <span v-reveal class="eyebrow">About</span>
-            <h2 v-reveal="60" id="about-title" class="section-title">How I got here</h2>
+            <h2 v-reveal id="about-title" class="section-title">How I got here</h2>
             <div class="prose">
                 <p v-for="(paragraph, index) in about" :key="index" v-reveal="index * 100">{{ paragraph }}</p>
             </div>
@@ -73,11 +72,32 @@ const featured = work.slice(0, 3)
 }
 
 .card {
+    position: relative;
     padding: 1.25rem;
+    transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.card:hover,
+.card:focus-within {
+    border-color: var(--accent);
+    transform: translateY(-2px);
 }
 
 .card h3 {
     font-size: 1.1rem;
+}
+
+.card-link {
+    color: var(--text);
+}
+
+/* Stretched over the whole panel, so the card is clickable while the link's
+   accessible name stays the title rather than every word inside it. */
+.card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
 }
 
 .card p {

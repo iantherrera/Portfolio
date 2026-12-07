@@ -33,7 +33,7 @@ GRID_ALPHA = 20                       # --grid is .08 on screen; a little more r
 
 NAME = 'Ian Herrera'
 ROLE = 'FULL-STACK SOFTWARE ENGINEER'
-HEADLINE = ('Resilient web applications', 'that stay correct under load')
+HEADLINE = ('Resilient, scalable', 'web applications')
 
 FONT_DIRS = (
     'C:/Windows/Fonts/',

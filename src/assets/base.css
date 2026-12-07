@@ -129,17 +129,6 @@ button {
     border-top: 1px solid var(--line);
 }
 
-.eyebrow {
-    display: block;
-    margin-bottom: .9rem;
-    font-family: var(--font-mono);
-    font-size: .72rem;
-    font-weight: 500;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--accent);
-}
-
 .section-title {
     font-size: clamp(1.6rem, 3.4vw, 2.2rem);
     margin-bottom: .75rem;
